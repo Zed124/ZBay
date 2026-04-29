@@ -1,0 +1,37 @@
+﻿@model ProductModel
+
+<h2>Edit Product</h2>
+
+<form action="Edit" method="post">
+
+    <input type="hidden" name="Product_ID" value="@Model.Product_ID" />
+
+    <div>
+        <label>Product Name</label>
+        <input class="form-control" type="text" name="Product_Name" value="@Model.Product_Name">
+    </div>
+
+    <div>
+        <label>Product Type</label>
+        <input class="form-control" type="text" name="Product_Type" value="@Model.Product_Type">
+    </div>
+
+    <div>
+        <label>Quantity</label>
+        <input class="form-control" type="number" name="Quantity" value="@Model.Quantity">
+    </div>
+
+    <div>
+        <label>Production Date</label>
+        <input class="form-control" type="date" name="Production_Date" value="@Model.Production_Date.ToString("yyyy-MM-dd")">
+    </div>
+
+    <div>
+        <label>Expiration Date</label>
+        <input class="form-control" type="date" name="Expiration_Date" value="@Model.Expiration_Date.ToString("yyyy-MM-dd")">
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-success">Save</button>
+</form>

@@ -1,0 +1,43 @@
+﻿@model UserModel
+
+<h2>Edit User</h2>
+
+<form action="Edit" method="post" enctype="application/x-www-form-urlencoded">
+    
+    <!-- VERY IMPORTANT: keep the ID -->
+    <input type="hidden" id="ID" name="ID" value="@Model.ID" />
+
+    <div>
+        <label class="fomr-label">First Name</label>
+        <input class="form-control" type="text" id="FirstName" name="FirstName" value="@Model.FirstName">
+    </div>
+
+    <div>
+        <label>Last Name</label>
+        <input class="form-control" type="text" id="LastName" name="LastName" value="@Model.LastName">
+    </div>
+
+    <div>
+        <label>Email</label>
+        <input class="form-control" type="text" id="Email" name="Email" value="@Model.Email">
+    </div>
+
+    <div>
+        <label>Mobile No</label>
+        <input class="form-control" type="text" id="MobileNo" name="MobileNo" value="@Model.MobileNo">
+    </div>
+
+    <div>
+        <label>Age</label>
+        <input class="form-control" type="number" id="Age" name="Age" value="@Model.Age">
+    </div>
+
+    <div>
+        <label>Gender</label>
+        <input class="form-control" type="text" id="Gender" name="Gender" value="@Model.Gender">
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-success">Save</button>
+</form>

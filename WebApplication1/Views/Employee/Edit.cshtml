@@ -1,0 +1,33 @@
+﻿@model EmployeeModel
+
+<h2>Edit Employee</h2>
+
+<form action="Edit" method="post" enctype="application/x-www-form-urlencoded">
+    
+    <!-- VERY IMPORTANT: keep the ID -->
+    <input type="hidden" id="ID" name="Emp_ID" value="@Model.ID" />
+
+    <div>
+        <label class="fomr-label">First Name</label>
+        <input class="form-control" type="text" id="FirstName" name="First_Name" value="@Model.FirstName">
+    </div>
+
+    <div>
+        <label>Last Name</label>
+        <input class="form-control" type="text" id="LastName" name="Last_Name" value="@Model.LastName">
+    </div>
+
+    <div>
+        <label>Date Hired</label>
+        <input class="form-control" type="date" id="Date_Hired" name="Date_Hired" value="@Model.DateHired">
+    </div>
+
+    <div>
+        <label>Position</label>
+        <input class="form-control" type="text" id="Position" name="Position" value="@Model.Position">
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-success">Save</button>
+</form>
