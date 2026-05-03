@@ -1,28 +1,36 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using WebApplication1.DAL.Entities;
+using WebApplication1.Data;
 using WebApplication1.Models;
 
 namespace WebApplication1.Controllers
 {
     public class UserController : Controller
     {
-        private List<UserModel> DataList = Globals.Users;
+        private readonly AppDbContext _context;
+
+        public UserController(AppDbContext context)
+        {
+            _context = context;
+        }
 
         public IActionResult Users()
         {
-            var models = DataList;
-            return View(models);
+            var users = _context.Users.ToList();
+            return View(users);
         }
 
         public IActionResult Edit(int id)
         {
-            var model = DataList.FirstOrDefault(u => u.ID == id);
-            return View(model);
+            var user = _context.Users.FirstOrDefault(u => u.ID == id);
+            return View(user);
         }
 
         [HttpPost]
-        public IActionResult Edit(UserModel model)
+        public IActionResult Edit(User model)
         {
-            var user = DataList.FirstOrDefault(u => u.ID == model.ID);
+            var user = _context.Users.FirstOrDefault(u => u.ID == model.ID);
+
             if (user != null)
             {
                 user.FirstName = model.FirstName;
@@ -31,32 +39,34 @@ namespace WebApplication1.Controllers
                 user.MobileNo = model.MobileNo;
                 user.Age = model.Age;
                 user.Gender = model.Gender;
+
+                _context.SaveChanges();
             }
+
             return RedirectToAction("Users");
         }
 
         [HttpGet]
         public IActionResult Delete(int id)
         {
-            var user = DataList.FirstOrDefault(u => u.ID == id);
+            var user = _context.Users.FirstOrDefault(u => u.ID == id);
+
             if (user != null)
             {
-                DataList.Remove(user);
+                _context.Users.Remove(user);
+                _context.SaveChanges();
             }
+
             return RedirectToAction("Users");
         }
 
         [HttpPost]
-        public IActionResult AddUser(UserModel newUser)
+        public IActionResult AddUser(User newUser)
         {
             if (newUser != null)
             {
-                // Generate next ID manually (since you're not using auto increment)
-                int nextId = Globals.Users.Any() ? Globals.Users.Max(u => u.ID) + 1 : 1;
-
-                newUser.ID = nextId;
-
-                Globals.Users.Add(newUser);
+                _context.Users.Add(newUser);
+                _context.SaveChanges();
             }
 
             return RedirectToAction("Users");

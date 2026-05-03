@@ -1,60 +1,69 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using WebApplication1.Classes;
-using WebApplication1.Models;
+using WebApplication1.Data;
+using WebApplication1.DAL.Entities;
 
 namespace WebApplication1.Controllers
 {
     public class EmployeeController : Controller
     {
-        private List<EmployeeModel> DataList = Globals.Employees; 
+        private readonly AppDbContext _context;
+
+        public EmployeeController(AppDbContext context)
+        {
+            _context = context;
+        }
+
         public IActionResult Employees()
         {
-            var models = DataList;
+            var models = _context.Employees.ToList();
             return View(models);
         }
 
         public IActionResult Edit(int id)
         {
-            var model = DataList.FirstOrDefault(u => u.ID == id);
+            var model = _context.Employees.FirstOrDefault(u => u.ID == id);
             return View(model);
         }
 
         [HttpPost]
-        public IActionResult Edit(EmployeeModel model)
+        public IActionResult Edit(Employee model)
         {
-            var user = DataList.FirstOrDefault(u => u.ID == model.ID);
+            var user = _context.Employees.FirstOrDefault(u => u.ID == model.ID);
+
             if (user != null)
             {
                 user.FirstName = model.FirstName;
                 user.LastName = model.LastName;
                 user.DateHired = model.DateHired;
                 user.Position = model.Position;
+
+                _context.SaveChanges();
             }
+
             return RedirectToAction("Employees");
         }
 
         [HttpGet]
         public IActionResult Delete(int id)
         {
-            var user = DataList.FirstOrDefault(u => u.ID == id);
+            var user = _context.Employees.FirstOrDefault(u => u.ID == id);
+
             if (user != null)
             {
-                DataList.Remove(user);
+                _context.Employees.Remove(user);
+                _context.SaveChanges();
             }
+
             return RedirectToAction("Employees");
         }
 
         [HttpPost]
-        public IActionResult AddEmployee(EmployeeModel newEmployee)
+        public IActionResult AddEmployee(Employee newEmployee)
         {
             if (newEmployee != null)
             {
-                // Generate next ID manually (since you're not using auto increment)
-                int nextId = Globals.Employees.Any() ? Globals.Employees.Max(u => u.ID) + 1 : 1;
-
-                newEmployee.ID = nextId;
-
-                Globals.Employees.Add(newEmployee);
+                _context.Employees.Add(newEmployee);
+                _context.SaveChanges();
             }
 
             return RedirectToAction("Employees");

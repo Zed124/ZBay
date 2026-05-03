@@ -2,7 +2,7 @@
 {
     public class ProductModel
     {
-        public int Product_ID { get; set; }
+        public int ID { get; set; }
         public string Product_Name { get; set; }
         public string Product_Type { get; set; }
         public int Quantity { get; set; }

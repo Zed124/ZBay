@@ -323,7 +323,7 @@ new EmployeeModel
         {
             new ProductModel
 {
-    Product_ID = 1,
+    ID = 1,
     Product_Name = "Milk",
     Product_Type = "Dairy",
     Quantity = 50,
@@ -333,7 +333,7 @@ new EmployeeModel
 
 new ProductModel
 {
-    Product_ID = 2,
+    ID = 2,
     Product_Name = "Bread",
     Product_Type = "Bakery",
     Quantity = 100,
@@ -343,7 +343,7 @@ new ProductModel
 
 new ProductModel
 {
-    Product_ID = 3,
+    ID = 3,
     Product_Name = "Cheese",
     Product_Type = "Dairy",
     Quantity = 40,
@@ -353,7 +353,7 @@ new ProductModel
 
 new ProductModel
 {
-    Product_ID = 4,
+    ID = 4,
     Product_Name = "Chicken Breast",
     Product_Type = "Meat",
     Quantity = 60,
@@ -363,7 +363,7 @@ new ProductModel
 
 new ProductModel
 {
-    Product_ID = 5,
+    ID = 5,
     Product_Name = "Orange Juice",
     Product_Type = "Beverage",
     Quantity = 80,
@@ -373,7 +373,7 @@ new ProductModel
 
 new ProductModel
 {
-    Product_ID = 6,
+    ID = 6,
     Product_Name = "Yogurt",
     Product_Type = "Dairy",
     Quantity = 70,
@@ -383,7 +383,7 @@ new ProductModel
 
 new ProductModel
 {
-    Product_ID = 7,
+    ID = 7,
     Product_Name = "Rice",
     Product_Type = "Grains",
     Quantity = 200,
@@ -393,7 +393,7 @@ new ProductModel
 
 new ProductModel
 {
-    Product_ID = 8,
+    ID = 8,
     Product_Name = "Pasta",
     Product_Type = "Grains",
     Quantity = 150,
@@ -403,7 +403,7 @@ new ProductModel
 
 new ProductModel
 {
-    Product_ID = 9,
+    ID = 9,
     Product_Name = "Butter",
     Product_Type = "Dairy",
     Quantity = 30,
@@ -413,7 +413,7 @@ new ProductModel
 
 new ProductModel
 {
-    Product_ID = 10,
+    ID = 10,
     Product_Name = "Apples",
     Product_Type = "Fruits",
     Quantity = 120,
@@ -423,7 +423,7 @@ new ProductModel
 
 new ProductModel
 {
-    Product_ID = 11,
+    ID = 11,
     Product_Name = "Bananas",
     Product_Type = "Fruits",
     Quantity = 90,
@@ -433,7 +433,7 @@ new ProductModel
 
 new ProductModel
 {
-    Product_ID = 12,
+    ID = 12,
     Product_Name = "Eggs",
     Product_Type = "Dairy",
     Quantity = 180,
@@ -443,7 +443,7 @@ new ProductModel
 
 new ProductModel
 {
-    Product_ID = 13,
+    ID = 13,
     Product_Name = "Tomato Sauce",
     Product_Type = "Canned",
     Quantity = 75,
@@ -453,7 +453,7 @@ new ProductModel
 
 new ProductModel
 {
-    Product_ID = 14,
+    ID = 14,
     Product_Name = "Cereal",
     Product_Type = "Breakfast",
     Quantity = 110,
@@ -463,7 +463,7 @@ new ProductModel
 
 new ProductModel
 {
-    Product_ID = 15,
+    ID = 15,
     Product_Name = "Frozen Pizza",
     Product_Type = "Frozen",
     Quantity = 45,

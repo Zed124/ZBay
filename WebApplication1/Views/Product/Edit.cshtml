@@ -1,10 +1,11 @@
-﻿@model ProductModel
+﻿@using WebApplication1.DAL.Entities
+@model Product
 
 <h2>Edit Product</h2>
 
 <form action="Edit" method="post">
 
-    <input type="hidden" name="Product_ID" value="@Model.Product_ID" />
+    <input type="hidden" name="Product_ID" value="@Model.ID" />
 
     <div>
         <label>Product Name</label>

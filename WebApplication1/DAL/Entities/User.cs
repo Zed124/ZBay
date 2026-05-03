@@ -1,12 +1,21 @@
-﻿namespace WebApplication1.Data.Entities
+﻿using System.ComponentModel.DataAnnotations.Schema;
+namespace WebApplication1.DAL.Entities
 {
+    [Table("User")]
     public class User
     {
-        public string First_Name { get; set; }
-        public string Last_Name { get; set; }
+        public int ID { get; set; }
+
+        public string FirstName { get; set; }
+
+        public string? LastName { get; set; }
+
         public string Email { get; set; }
-        public int Age { get; set; }
-        public int Mobile { get; set; }
-        public string Gender { get; set; }
+
+        public int? MobileNo { get; set; }
+
+        public int? Age { get; set; }
+
+        public string? Gender { get; set; }
     }
 }

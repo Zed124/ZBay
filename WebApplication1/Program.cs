@@ -1,3 +1,7 @@
+using WebApplication1.Data;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.SqlServer;
+
 namespace WebApplication1
 {
     public class Program
@@ -10,6 +14,10 @@ namespace WebApplication1
             builder.Services.AddControllersWithViews();
 
             builder.Services.AddMvc().AddRazorRuntimeCompilation();
+
+            string connectionString = builder.Configuration.GetConnectionString("DbConnection");
+            builder.Services.AddDbContext<AppDbContext>(options => options.UseLazyLoadingProxies()
+            .UseSqlServer(connectionString));
 
             var app = builder.Build();
 

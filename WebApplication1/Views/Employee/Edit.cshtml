@@ -1,4 +1,5 @@
-﻿@model EmployeeModel
+﻿@using WebApplication1.DAL.Entities
+@model Employee
 
 <h2>Edit Employee</h2>
 
@@ -8,22 +9,22 @@
     <input type="hidden" id="ID" name="Emp_ID" value="@Model.ID" />
 
     <div>
-        <label class="fomr-label">First Name</label>
+        <label class="form-label">First Name</label>
         <input class="form-control" type="text" id="FirstName" name="First_Name" value="@Model.FirstName">
     </div>
 
     <div>
-        <label>Last Name</label>
+        <label class="form-label">Last Name</label>
         <input class="form-control" type="text" id="LastName" name="Last_Name" value="@Model.LastName">
     </div>
 
     <div>
-        <label>Date Hired</label>
+        <label class="form-label">Date Hired</label>
         <input class="form-control" type="date" id="Date_Hired" name="Date_Hired" value="@Model.DateHired">
     </div>
 
     <div>
-        <label>Position</label>
+        <label class="form-label">Position</label>
         <input class="form-control" type="text" id="Position" name="Position" value="@Model.Position">
     </div>
 

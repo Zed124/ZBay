@@ -1,11 +1,14 @@
-﻿namespace WebApplication1.DAL.Entities
+﻿using System.ComponentModel.DataAnnotations.Schema;
+namespace WebApplication1.DAL.Entities
+
 {
+    [Table("Employee")]
     public class Employee
     {
-        public int Emp_ID { get; set; }
-        public string First_Name { get; set; }
-        public string Last_Name { get; set; }
-        public DateTime Date_Hired { get; set; }
-        public string Position { get; set; }
+            public int ID { get; set; }
+            public string FirstName { get; set; }
+            public string LastName { get; set; }
+            public DateTime DateHired { get; set; }
+            public string Position { get; set; }
     }
 }
