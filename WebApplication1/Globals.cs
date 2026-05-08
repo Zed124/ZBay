@@ -324,151 +324,151 @@ new EmployeeModel
             new ProductModel
 {
     ID = 1,
-    Product_Name = "Milk",
-    Product_Type = "Dairy",
+    ProductName = "Milk",
+    ProductType = "Dairy",
     Quantity = 50,
-    Production_Date = new DateTime(2026, 3, 1),
-    Expiration_Date = new DateTime(2026, 3, 10)
+    ProductionDate = new DateTime(2026, 3, 1),
+    ExpirationDate = new DateTime(2026, 3, 10)
 },
 
 new ProductModel
 {
     ID = 2,
-    Product_Name = "Bread",
-    Product_Type = "Bakery",
+    ProductName = "Bread",
+    ProductType = "Bakery",
     Quantity = 100,
-    Production_Date = new DateTime(2026, 4, 1),
-    Expiration_Date = new DateTime(2026, 4, 5)
+    ProductionDate = new DateTime(2026, 4, 1),
+    ExpirationDate = new DateTime(2026, 4, 5)
 },
 
 new ProductModel
 {
     ID = 3,
-    Product_Name = "Cheese",
-    Product_Type = "Dairy",
+    ProductName = "Cheese",
+    ProductType = "Dairy",
     Quantity = 40,
-    Production_Date = new DateTime(2026, 2, 15),
-    Expiration_Date = new DateTime(2026, 5, 15)
+    ProductionDate = new DateTime(2026, 2, 15),
+    ExpirationDate = new DateTime(2026, 5, 15)
 },
 
 new ProductModel
 {
     ID = 4,
-    Product_Name = "Chicken Breast",
-    Product_Type = "Meat",
+    ProductName = "Chicken Breast",
+    ProductType = "Meat",
     Quantity = 60,
-    Production_Date = new DateTime(2026, 4, 10),
-    Expiration_Date = new DateTime(2026, 4, 17)
+    ProductionDate = new DateTime(2026, 4, 10),
+    ExpirationDate = new DateTime(2026, 4, 17)
 },
 
 new ProductModel
 {
     ID = 5,
-    Product_Name = "Orange Juice",
-    Product_Type = "Beverage",
+    ProductName = "Orange Juice",
+    ProductType = "Beverage",
     Quantity = 80,
-    Production_Date = new DateTime(2026, 3, 20),
-    Expiration_Date = new DateTime(2026, 4, 20)
+    ProductionDate = new DateTime(2026, 3, 20),
+    ExpirationDate = new DateTime(2026, 4, 20)
 },
 
 new ProductModel
 {
     ID = 6,
-    Product_Name = "Yogurt",
-    Product_Type = "Dairy",
+    ProductName = "Yogurt",
+    ProductType = "Dairy",
     Quantity = 70,
-    Production_Date = new DateTime(2026, 4, 5),
-    Expiration_Date = new DateTime(2026, 4, 15)
+    ProductionDate = new DateTime(2026, 4, 5),
+    ExpirationDate = new DateTime(2026, 4, 15)
 },
 
 new ProductModel
 {
     ID = 7,
-    Product_Name = "Rice",
-    Product_Type = "Grains",
+    ProductName = "Rice",
+    ProductType = "Grains",
     Quantity = 200,
-    Production_Date = new DateTime(2025, 12, 1),
-    Expiration_Date = new DateTime(2027, 12, 1)
+    ProductionDate = new DateTime(2025, 12, 1),
+    ExpirationDate = new DateTime(2027, 12, 1)
 },
 
 new ProductModel
 {
     ID = 8,
-    Product_Name = "Pasta",
-    Product_Type = "Grains",
+    ProductName = "Pasta",
+    ProductType = "Grains",
     Quantity = 150,
-    Production_Date = new DateTime(2025, 11, 10),
-    Expiration_Date = new DateTime(2027, 11, 10)
+    ProductionDate = new DateTime(2025, 11, 10),
+    ExpirationDate = new DateTime(2027, 11, 10)
 },
 
 new ProductModel
 {
     ID = 9,
-    Product_Name = "Butter",
-    Product_Type = "Dairy",
+    ProductName = "Butter",
+    ProductType = "Dairy",
     Quantity = 30,
-    Production_Date = new DateTime(2026, 3, 25),
-    Expiration_Date = new DateTime(2026, 6, 25)
+    ProductionDate = new DateTime(2026, 3, 25),
+    ExpirationDate = new DateTime(2026, 6, 25)
 },
 
 new ProductModel
 {
     ID = 10,
-    Product_Name = "Apples",
-    Product_Type = "Fruits",
+    ProductName = "Apples",
+    ProductType = "Fruits",
     Quantity = 120,
-    Production_Date = new DateTime(2026, 4, 1),
-    Expiration_Date = new DateTime(2026, 4, 20)
+    ProductionDate = new DateTime(2026, 4, 1),
+    ExpirationDate = new DateTime(2026, 4, 20)
 },
 
 new ProductModel
 {
     ID = 11,
-    Product_Name = "Bananas",
-    Product_Type = "Fruits",
+    ProductName = "Bananas",
+    ProductType = "Fruits",
     Quantity = 90,
-    Production_Date = new DateTime(2026, 4, 2),
-    Expiration_Date = new DateTime(2026, 4, 10)
+    ProductionDate = new DateTime(2026, 4, 2),
+    ExpirationDate = new DateTime(2026, 4, 10)
 },
 
 new ProductModel
 {
     ID = 12,
-    Product_Name = "Eggs",
-    Product_Type = "Dairy",
+    ProductName = "Eggs",
+    ProductType = "Dairy",
     Quantity = 180,
-    Production_Date = new DateTime(2026, 4, 5),
-    Expiration_Date = new DateTime(2026, 5, 5)
+    ProductionDate = new DateTime(2026, 4, 5),
+    ExpirationDate = new DateTime(2026, 5, 5)
 },
 
 new ProductModel
 {
     ID = 13,
-    Product_Name = "Tomato Sauce",
-    Product_Type = "Canned",
+    ProductName = "Tomato Sauce",
+    ProductType = "Canned",
     Quantity = 75,
-    Production_Date = new DateTime(2025, 10, 1),
-    Expiration_Date = new DateTime(2027, 10, 1)
+    ProductionDate = new DateTime(2025, 10, 1),
+    ExpirationDate = new DateTime(2027, 10, 1)
 },
 
 new ProductModel
 {
     ID = 14,
-    Product_Name = "Cereal",
-    Product_Type = "Breakfast",
+    ProductName = "Cereal",
+    ProductType = "Breakfast",
     Quantity = 110,
-    Production_Date = new DateTime(2025, 12, 15),
-    Expiration_Date = new DateTime(2026, 12, 15)
+    ProductionDate = new DateTime(2025, 12, 15),
+    ExpirationDate = new DateTime(2026, 12, 15)
 },
 
 new ProductModel
 {
     ID = 15,
-    Product_Name = "Frozen Pizza",
-    Product_Type = "Frozen",
+    ProductName = "Frozen Pizza",
+    ProductType = "Frozen",
     Quantity = 45,
-    Production_Date = new DateTime(2026, 2, 20),
-    Expiration_Date = new DateTime(2026, 8, 20)
+    ProductionDate = new DateTime(2026, 2, 20),
+    ExpirationDate = new DateTime(2026, 8, 20)
 },
         };
     }

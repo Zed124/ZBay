@@ -1,38 +1,45 @@
-﻿@using WebApplication1.DAL.Entities
-@model Product
+﻿@model WebApplication1.Models.ProductModel
 
 <h2>Edit Product</h2>
 
-<form action="Edit" method="post">
+<form action="/Product/Edit" method="post">
 
-    <input type="hidden" name="Product_ID" value="@Model.ID" />
+    <input type="hidden" name="ID" value="@Model.ID" />
 
     <div>
         <label>Product Name</label>
-        <input class="form-control" type="text" name="Product_Name" value="@Model.Product_Name">
+        <input class="form-control" type="text" name="ProductName" value="@Model.ProductName" />
+        <span asp-validation-for="ProductName"></span>
     </div>
 
     <div>
         <label>Product Type</label>
-        <input class="form-control" type="text" name="Product_Type" value="@Model.Product_Type">
+        <input class="form-control" type="text" name="ProductType" value="@Model.ProductType" />
+        <span asp-validation-for="ProductType"></span></span>
     </div>
 
     <div>
         <label>Quantity</label>
-        <input class="form-control" type="number" name="Quantity" value="@Model.Quantity">
+        <input class="form-control" type="number" name="Quantity" value="@Model.Quantity" />
+        <span asp-validation-for="Quantity"></span>
     </div>
 
     <div>
         <label>Production Date</label>
-        <input class="form-control" type="date" name="Production_Date" value="@Model.Production_Date.ToString("yyyy-MM-dd")">
+        <input class="form-control" type="date" name="ProductionDate"
+               value="@Model.ProductionDate.ToString("yyyy-MM-dd")" />
+        <span asp-validation-for="ProductionDate"></span>
     </div>
 
     <div>
         <label>Expiration Date</label>
-        <input class="form-control" type="date" name="Expiration_Date" value="@Model.Expiration_Date.ToString("yyyy-MM-dd")">
+        <input class="form-control" type="date" name="ExpirationDate"
+               value="@Model.ExpirationDate.ToString("yyyy-MM-dd")" />
+        <span asp-validation-for="ExpirationDate"></span>
     </div>
 
     <br />
 
     <button type="submit" class="btn btn-success">Save</button>
+
 </form>

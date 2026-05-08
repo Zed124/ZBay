@@ -1,6 +1,7 @@
-using WebApplication1.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.SqlServer;
+using WebApplication1.Data;
+using WebApplication1.Services;
 
 namespace WebApplication1
 {
@@ -19,7 +20,13 @@ namespace WebApplication1
             builder.Services.AddDbContext<AppDbContext>(options => options.UseLazyLoadingProxies()
             .UseSqlServer(connectionString));
 
+            builder.Services.AddScoped<IProductService, ProductService>();
+            builder.Services.AddScoped<IEmployeeService, EmployeeService>();
+            builder.Services.AddScoped<IUserService, UserService>();
+
             var app = builder.Build();
+
+            
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())

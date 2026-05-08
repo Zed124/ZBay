@@ -1,73 +1,178 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using WebApplication1.Data;
+using Microsoft.EntityFrameworkCore;
 using WebApplication1.DAL.Entities;
+using WebApplication1.Models;
 
 namespace WebApplication1.Controllers
 {
     public class ProductController : Controller
     {
-        private readonly AppDbContext _context;
+        private readonly IProductService _productService;
 
-        public ProductController(AppDbContext context)
+        public ProductController(IProductService productService)
         {
-            _context = context;
+            _productService = productService;
         }
 
-        public IActionResult Products()
+        public IActionResult Index(string search, int page = 1, int pageSize = 15, string ColumnName = "", bool IsAsc = true)
         {
-            var models = _context.Products.ToList();
+            var query = _productService.GetAll();
+
+            if (string.IsNullOrWhiteSpace(search) == false)
+            {
+                query = query.Where(a => a.ProductName.Contains(search));
+            }
+            if (string.IsNullOrWhiteSpace(ColumnName) == false)
+            {
+                query = IsAsc
+                    ? query.OrderBy(p => EF.Property<object>(p, ColumnName))
+                    : query.OrderByDescending(p => EF.Property<object>(p, ColumnName));
+            }
+            else
+            {
+                query = query.OrderBy(p => p.ID);
+            }
+
+            int totalProducts = query.Count();
+            var models = query
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .Select(p => new ProductModel
+                {
+                    ID = p.ID,
+                    ProductName = p.ProductName,
+                    ProductType = p.ProductType,
+                    Quantity = p.Quantity,
+                    ProductionDate = p.ProductionDate,
+                    ExpirationDate = p.ExpirationDate
+                })
+                .ToList();
+           
+            ViewBag.TotalPages = (int)Math.Ceiling((double)totalProducts / pageSize);
+            ViewBag.CurrentPage = page;
+            ViewBag.PageSize = pageSize;
+            ViewBag.Search = search;
+            ViewBag.ColumnName = ColumnName;
+            ViewBag.IsAsc = IsAsc;
+
             return View(models);
         }
 
-        public IActionResult Edit(int id)
+        public IActionResult Add()
         {
-            var model = _context.Products.FirstOrDefault(p => p.ID == id);
+            var model = new ProductModel
+            {
+                ProductName = "Product"
+            };
             return View(model);
         }
 
         [HttpPost]
-        public IActionResult Edit(Product model)
+        public IActionResult Add(ProductModel model)
         {
-            var product = _context.Products.FirstOrDefault(p => p.ID == model.ID);
+            if (!ModelState.IsValid)
+                return View(model);
 
-            if (product != null)
+            var existing = _productService
+                .GetAll()
+                .Where(x => x.ID > 5)
+                .FirstOrDefault(p => p.ProductName == model.ProductName);
+
+            if (existing != null)
             {
-                product.Product_Name = model.Product_Name;
-                product.Product_Type = model.Product_Type;
-                product.Quantity = model.Quantity;
-                product.Production_Date = model.Production_Date;
-                product.Expiration_Date = model.Expiration_Date;
-
-                _context.SaveChanges();
+                ModelState.AddModelError("ProductName", "Product already exists!");
+                return View(model);
             }
 
-            return RedirectToAction("Products");
+            var product = new Product
+            {
+                ProductName = model.ProductName,
+                ProductType = model.ProductType,
+                Quantity = model.Quantity,
+                ProductionDate = model.ProductionDate,
+                ExpirationDate = model.ExpirationDate
+            };
+
+            bool result = _productService.Add(product);
+            if (result == false)
+            {
+                // 
+                return View(model);
+            }
+            // 
+            return RedirectToAction("Index");
         }
 
-        [HttpGet]
-        public IActionResult Delete(int id)
+        public IActionResult Edit(int? id)
         {
-            var product = _context.Products.FirstOrDefault(p => p.ID == id);
+            if (!id.HasValue)
+                return BadRequest();
 
-            if (product != null)
+            var product = _productService.GetById(id.Value);
+
+            if (product == null)
+                return NotFound();
+
+            var model = new ProductModel
             {
-                _context.Products.Remove(product);
-                _context.SaveChanges();
-            }
+                ID = product.ID,
+                ProductName = product.ProductName,
+                ProductType = product.ProductType,
+                Quantity = product.Quantity,
+                ProductionDate = product.ProductionDate,
+                ExpirationDate = product.ExpirationDate
+            };
 
-            return RedirectToAction("Products");
+            return View(model);
         }
 
         [HttpPost]
-        public IActionResult AddProduct(Product newProduct)
+        public IActionResult Edit(ProductModel model)
         {
-            if (newProduct != null)
+            if (!ModelState.IsValid)
+                return View(model);
+
+            if (!model.ID.HasValue)
+                return BadRequest();
+
+            var product = _productService.GetById(model.ID.Value);
+
+            if (product == null)
+                return NotFound();
+
+            var existing = _productService
+                .GetAll()
+                .FirstOrDefault(p => p.ProductName == model.ProductName && p.ID != model.ID);
+
+            if (existing != null)
             {
-                _context.Products.Add(newProduct);
-                _context.SaveChanges();
+                ModelState.AddModelError("ProductName", "Product already exists!");
+                return View(model);
             }
 
-            return RedirectToAction("Products");
+            product.ProductName = model.ProductName;
+            product.ProductType = model.ProductType;
+            product.Quantity = model.Quantity;
+            product.ProductionDate = model.ProductionDate;
+            product.ExpirationDate = model.ExpirationDate;
+
+            _productService.Update(product);
+
+            return RedirectToAction("Index");
+        }
+
+        public IActionResult Delete(int? id)
+        {
+            if (!id.HasValue)
+                return BadRequest();
+
+            bool result = _productService.Delete(id.Value);
+            if (!result)
+            {
+                return NotFound();
+            }
+
+            return RedirectToAction("Index");
         }
     }
 }

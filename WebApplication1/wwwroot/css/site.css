@@ -47,3 +47,13 @@ h1 {
     color: #0d6efd !important;
     text-decoration: underline;
 }
+
+.field-validation-error {
+    color: red;
+    font-weight: 800;
+}
+
+.sortable {
+    user-select: none;
+    cursor: pointer;
+}

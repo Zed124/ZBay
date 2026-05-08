@@ -53,27 +53,27 @@ namespace WebApplication1.Controllers
             emp1.Id = 1;
             emp1.Name = "John Doe";
             emp1.Age = 30;
-            emp1.Join_Date = new DateTime(2020, 1, 1);
+            emp1.JoinDate = new DateTime(2020, 1, 1);
 
             emp2.Id = 2;
             emp2.Name = "Jane Smith";
             emp2.Age = 28;
-            emp2.Join_Date = new DateTime(2021, 6, 15);
+            emp2.JoinDate = new DateTime(2021, 6, 15);
 
             emp3.Id = 3;
             emp3.Name = "Michael Brown";
             emp3.Age = 45;
-            emp3.Join_Date = new DateTime(2015, 9, 30);
+            emp3.JoinDate = new DateTime(2015, 9, 30);
 
             emp4.Id = 4;
             emp4.Name = "Emily Johnson";
             emp4.Age = 34;
-            emp4.Join_Date = new DateTime(2018, 3, 12);
+            emp4.JoinDate = new DateTime(2018, 3, 12);
 
             emp5.Id = 5;
             emp5.Name = "Carlos Martinez";
             emp5.Age = 26;
-            emp5.Join_Date = new DateTime(2022, 11, 1);
+            emp5.JoinDate = new DateTime(2022, 11, 1);
 
             var employees = new List<Classes.Employee> { emp1, emp2, emp3, emp4, emp5 };
 

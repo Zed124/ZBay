@@ -1,75 +1,125 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
+using WebApplication1.Classes;
 using WebApplication1.DAL.Entities;
-using WebApplication1.Data;
-using WebApplication1.Models;
+using WebApplication1.Services;
 
 namespace WebApplication1.Controllers
 {
     public class UserController : Controller
     {
-        private readonly AppDbContext _context;
+        private readonly IUserService _userService;
 
-        public UserController(AppDbContext context)
+        public UserController(IUserService userService)
         {
-            _context = context;
+            _userService = userService;
         }
 
-        public IActionResult Users()
+        public IActionResult Index()
         {
-            var users = _context.Users.ToList();
-            return View(users);
+            return View();
         }
 
-        public IActionResult Edit(int id)
+        [HttpPost]
+        public IActionResult GetData([FromBody] GridTableModel model)
         {
-            var user = _context.Users.FirstOrDefault(u => u.ID == id);
+            var query = _userService.GetAll();
+
+            if (!string.IsNullOrWhiteSpace(model.Search))
+            {
+                query = query.Where(u =>
+                    u.FirstName.Contains(model.Search) ||
+                    u.LastName.Contains(model.Search) ||
+                    u.Email.Contains(model.Search));
+            }
+
+            if (string.IsNullOrWhiteSpace(model.ColumnName) == false)
+            {
+                query = model.IsAsc
+                    ? query.OrderBy(u => EF.Property<object>(u, model.ColumnName))
+                    : query.OrderByDescending(u => EF.Property<object>(u, model.ColumnName));
+            }
+            else
+            {
+                query = query.OrderBy(u => u.ID);
+            }
+
+            int totalUsers = query.Count();
+
+            var users = query
+                .Skip((model.Page - 1) * model.PageSize)
+                .Take(model.PageSize)
+                .ToList();
+
+            int totalPages = (int)Math.Ceiling(
+                (double)totalUsers / model.PageSize);
+
+            return Json(new
+            {
+                users = users,
+                totalPages = totalPages
+            });
+        }
+
+        [HttpPost]
+        public IActionResult AddUser(User model)
+        {
+            _userService.Add(model);
+
+            return RedirectToAction("Index");
+        }
+
+        public IActionResult Edit(int? id)
+        {
+            if (!id.HasValue)
+            {
+                return BadRequest();
+            }
+
+            var user = _userService.GetById(id.Value);
+
+            if (user == null)
+            {
+                return NotFound();
+            }
+
             return View(user);
         }
 
         [HttpPost]
         public IActionResult Edit(User model)
         {
-            var user = _context.Users.FirstOrDefault(u => u.ID == model.ID);
+            var user = _userService.GetById(model.ID);
 
-            if (user != null)
+            if (user == null)
             {
-                user.FirstName = model.FirstName;
-                user.LastName = model.LastName;
-                user.Email = model.Email;
-                user.MobileNo = model.MobileNo;
-                user.Age = model.Age;
-                user.Gender = model.Gender;
-
-                _context.SaveChanges();
+                return NotFound();
             }
 
-            return RedirectToAction("Users");
+            user.FirstName = model.FirstName;
+            user.LastName = model.LastName;
+            user.Email = model.Email;
+            user.MobileNo = model.MobileNo;
+            user.Age = model.Age;
+            user.Gender = model.Gender;
+
+            _userService.Update(user);
+
+            return RedirectToAction("Index");
         }
 
         [HttpGet]
-        public IActionResult Delete(int id)
+        public IActionResult Delete(int? id)
         {
-            var user = _context.Users.FirstOrDefault(u => u.ID == id);
-
-            if (user != null)
+            if (!id.HasValue)
             {
-                _context.Users.Remove(user);
-                _context.SaveChanges();
+                return BadRequest();
             }
 
-            return RedirectToAction("Users");
-        }
+            _userService.Delete(id.Value);
 
-        [HttpPost]
-        public IActionResult AddUser(User newUser)
-        {
-            if (newUser != null)
-            {
-                _context.Users.Add(newUser);
-                _context.SaveChanges();
-            }
-
-            return RedirectToAction("Users");
+            return RedirectToAction("Index");
         }
     }
 }

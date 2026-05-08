@@ -1,72 +1,52 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using WebApplication1.Data;
 using WebApplication1.DAL.Entities;
+using WebApplication1.Services;
 
 namespace WebApplication1.Controllers
 {
     public class EmployeeController : Controller
     {
-        private readonly AppDbContext _context;
+        private readonly IEmployeeService _employeeService;
 
-        public EmployeeController(AppDbContext context)
+        public EmployeeController(IEmployeeService employeeService)
         {
-            _context = context;
+            _employeeService = employeeService;
         }
 
-        public IActionResult Employees()
+        public IActionResult Index()
         {
-            var models = _context.Employees.ToList();
+            var models = _employeeService.GetAll();
             return View(models);
         }
 
         public IActionResult Edit(int id)
         {
-            var model = _context.Employees.FirstOrDefault(u => u.ID == id);
+            var model = _employeeService.GetById(id);
             return View(model);
         }
 
         [HttpPost]
         public IActionResult Edit(Employee model)
         {
-            var user = _context.Employees.FirstOrDefault(u => u.ID == model.ID);
+            _employeeService.Update(model);
 
-            if (user != null)
-            {
-                user.FirstName = model.FirstName;
-                user.LastName = model.LastName;
-                user.DateHired = model.DateHired;
-                user.Position = model.Position;
-
-                _context.SaveChanges();
-            }
-
-            return RedirectToAction("Employees");
+            return RedirectToAction("Index");
         }
 
         [HttpGet]
         public IActionResult Delete(int id)
         {
-            var user = _context.Employees.FirstOrDefault(u => u.ID == id);
+            _employeeService.Delete(id);
 
-            if (user != null)
-            {
-                _context.Employees.Remove(user);
-                _context.SaveChanges();
-            }
-
-            return RedirectToAction("Employees");
+            return RedirectToAction("Index");
         }
 
         [HttpPost]
         public IActionResult AddEmployee(Employee newEmployee)
         {
-            if (newEmployee != null)
-            {
-                _context.Employees.Add(newEmployee);
-                _context.SaveChanges();
-            }
+            _employeeService.Add(newEmployee);
 
-            return RedirectToAction("Employees");
+            return RedirectToAction("Index");
         }
     }
 }

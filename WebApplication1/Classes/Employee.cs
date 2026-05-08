@@ -8,6 +8,6 @@
 
         public int Age { get; set; }
 
-        public DateTime Join_Date { get; set; }
+        public DateTime JoinDate { get; set; }
     }
 }
