@@ -56,4 +56,17 @@ h1 {
 .sortable {
     user-select: none;
     cursor: pointer;
+    white-space: nowrap;
+}
+    .sortable svg {
+        width: 20px;
+        height: 20px;
+    }
+
+.sort-asc,
+.sort-desc {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 6px;
+    vertical-align: middle;
 }

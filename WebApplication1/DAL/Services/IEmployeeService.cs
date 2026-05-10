@@ -4,7 +4,7 @@ namespace WebApplication1.Services
 {
     public interface IEmployeeService
     {
-        List<Employee> GetAll();
+        IQueryable<Employee> GetAll();
 
         Employee? GetById(int id);
 

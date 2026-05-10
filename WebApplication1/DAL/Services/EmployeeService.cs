@@ -1,10 +1,9 @@
 ﻿using WebApplication1.Data;
 using WebApplication1.DAL.Entities;
 using Microsoft.EntityFrameworkCore;
+using WebApplication1.Services;
 
-namespace WebApplication1.Services
-{
-    public class EmployeeService : IEmployeeService
+public class EmployeeService : IEmployeeService
     {
         private readonly AppDbContext _context;
         private readonly DbSet<Employee> _table;
@@ -15,9 +14,9 @@ namespace WebApplication1.Services
             _table = _context.Set<Employee>();
         }
 
-        public List<Employee> GetAll()
+        public IQueryable<Employee> GetAll()
         {
-            return _table.ToList();
+            return _table.AsQueryable();
         }
 
         public Employee? GetById(int id)
@@ -57,4 +56,3 @@ namespace WebApplication1.Services
             }
         }
     }
-}

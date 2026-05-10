@@ -38,7 +38,23 @@ function getDataFromServer(config) {
 function buildHeader(config) {
     let html = '<tr><th>Actions</th>';
     config.columns.forEach(column => {
-        html += `<th class = "sortable" data-column = "${column.sortKey}">${column.title}</th>`;
+        html += `
+            <th class="sortable" data-column="${column.sortKey}">
+                ${column.title}
+            
+                <span class="sort-asc d-none">
+                    <!-- ASC SVG -->
+
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M4 8H13" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"></path> <path d="M6 13H13" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"></path> <path d="M8 18H13" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"></path> <path d="M17 20V4L20 8" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                </span>
+            
+                <span class="sort-desc d-none">
+
+                    <!-- DESC SVG -->
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M4 16L13 16" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"></path> <path d="M6 11H13" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"></path> <path d="M8 6L13 6" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"></path> <path d="M17 4L17 20L20 16" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                </span>
+            </th>
+            `;
     });
     html += '</tr>';
     document.querySelector(`${config.html_id} table thead`).innerHTML = html;
@@ -161,7 +177,6 @@ function buildPagination(totalPages) {
 
     // Middle Page
     for (let i = startPage; i <= endPage; i++) {
-
         html += `
             <li class="page-item ${i === state.currentPage ? 'active' : ''}">
                 <a class="page-link"
@@ -221,18 +236,40 @@ function sortBy(columnName) {
 
     getDataFromServer(config);
 }
-
 function updateSortUI() {
 
     document.querySelectorAll('.sortable')
         .forEach(header => {
 
             header.classList.remove('table-active');
+
+            header.querySelector('.sort-asc')
+                ?.classList.add('d-none');
+
+            header.querySelector('.sort-desc')
+                ?.classList.add('d-none');
         });
 
-    document.querySelector(
+    let activeHeader = document.querySelector(
         `[data-column="${state.currentColumn}"]`
-    )?.classList.add('table-active');
+    );
+
+    if (!activeHeader) {
+        return;
+    }
+
+    activeHeader.classList.add('table-active');
+
+    if (state.isAsc) {
+
+        activeHeader.querySelector('.sort-asc')
+            ?.classList.remove('d-none');
+    }
+    else {
+
+        activeHeader.querySelector('.sort-desc')
+            ?.classList.remove('d-none');
+    }
 }
 
 //#endregion

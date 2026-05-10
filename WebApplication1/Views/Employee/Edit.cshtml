@@ -3,32 +3,44 @@
 
 <h2>Edit Employee</h2>
 
-<form action="Edit" method="post" enctype="application/x-www-form-urlencoded">
-    
-    <!-- VERY IMPORTANT: keep the ID -->
-    <input type="hidden" id="ID" name="Emp_ID" value="@Model.ID" />
+<form asp-action="Edit" method="post">
+
+    <input type="hidden" name="ID" value="@Model.ID" />
 
     <div>
         <label class="form-label">First Name</label>
-        <input class="form-control" type="text" id="FirstName" name="First_Name" value="@Model.FirstName">
+        <input class="form-control"
+               type="text"
+               name="FirstName"
+               value="@Model.FirstName">
     </div>
 
     <div>
         <label class="form-label">Last Name</label>
-        <input class="form-control" type="text" id="LastName" name="Last_Name" value="@Model.LastName">
+        <input class="form-control"
+               type="text"
+               name="LastName"
+               value="@Model.LastName">
     </div>
 
     <div>
         <label class="form-label">Date Hired</label>
-        <input class="form-control" type="date" id="Date_Hired" name="Date_Hired" value="@Model.DateHired">
+        <input class="form-control"
+               type="date"
+               name="DateHired"
+               value="@Model.DateHired.ToString("yyyy-MM-dd")">
     </div>
 
     <div>
         <label class="form-label">Position</label>
-        <input class="form-control" type="text" id="Position" name="Position" value="@Model.Position">
+        <input class="form-control"
+               type="text"
+               name="Position"
+               value="@Model.Position">
     </div>
 
     <br />
 
     <button type="submit" class="btn btn-success">Save</button>
+
 </form>
