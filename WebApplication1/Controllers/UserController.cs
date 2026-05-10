@@ -57,7 +57,7 @@ namespace WebApplication1.Controllers
 
             return Json(new
             {
-                users = users,
+                data = users,
                 totalPages = totalPages
             });
         }

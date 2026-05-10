@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using WebApplication1.Classes;
 using WebApplication1.DAL.Entities;
 using WebApplication1.Models;
 
@@ -14,19 +15,27 @@ namespace WebApplication1.Controllers
             _productService = productService;
         }
 
-        public IActionResult Index(string search, int page = 1, int pageSize = 15, string ColumnName = "", bool IsAsc = true)
+        public IActionResult Index()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public IActionResult GetData([FromBody] GridTableModel model)
         {
             var query = _productService.GetAll();
 
-            if (string.IsNullOrWhiteSpace(search) == false)
+            if (!string.IsNullOrWhiteSpace(model.Search))
             {
-                query = query.Where(a => a.ProductName.Contains(search));
+                query = query.Where(p =>
+                    p.ProductName.Contains(model.Search));
             }
-            if (string.IsNullOrWhiteSpace(ColumnName) == false)
+
+            if (!string.IsNullOrWhiteSpace(model.ColumnName))
             {
-                query = IsAsc
-                    ? query.OrderBy(p => EF.Property<object>(p, ColumnName))
-                    : query.OrderByDescending(p => EF.Property<object>(p, ColumnName));
+                query = model.IsAsc
+                    ? query.OrderBy(p => EF.Property<object>(p, model.ColumnName))
+                    : query.OrderByDescending(p => EF.Property<object>(p, model.ColumnName));
             }
             else
             {
@@ -34,9 +43,10 @@ namespace WebApplication1.Controllers
             }
 
             int totalProducts = query.Count();
-            var models = query
-                .Skip((page - 1) * pageSize)
-                .Take(pageSize)
+
+            var products = query
+                .Skip((model.Page - 1) * model.PageSize)
+                .Take(model.PageSize)
                 .Select(p => new ProductModel
                 {
                     ID = p.ID,
@@ -47,15 +57,15 @@ namespace WebApplication1.Controllers
                     ExpirationDate = p.ExpirationDate
                 })
                 .ToList();
-           
-            ViewBag.TotalPages = (int)Math.Ceiling((double)totalProducts / pageSize);
-            ViewBag.CurrentPage = page;
-            ViewBag.PageSize = pageSize;
-            ViewBag.Search = search;
-            ViewBag.ColumnName = ColumnName;
-            ViewBag.IsAsc = IsAsc;
 
-            return View(models);
+            int totalPages = (int)Math.Ceiling(
+                (double)totalProducts / model.PageSize);
+
+            return Json(new
+            {
+                data = products,
+                totalPages = totalPages
+            });
         }
 
         public IActionResult Add()
