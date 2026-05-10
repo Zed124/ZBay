@@ -105,7 +105,11 @@ function buildBody(data, config) {
     </td>    `;
 
         config.columns.forEach(column => {
-            html += `<td> ${item[column.key]} </td>`;
+            let value = item[column.key];
+            if (typeof value === 'string' && value.includes('T00:00:00')) {
+                value = value.split('T')[0];
+            }
+            html += `<td>${value}</td>`;
         });
 
 
