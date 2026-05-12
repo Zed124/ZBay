@@ -1,0 +1,35 @@
+.zai-grid {
+}
+
+    .zai-grid .d-none {
+        display: none;
+    }
+
+    .zai-grid table {
+        border-collapse: collapse;
+    }
+
+        .zai-grid table thead {
+        }
+
+        .zai-grid table thead tr th {
+            border: 1px solid #000;
+            padding: 5px 10px;
+            text-align: center;
+        }
+
+        .zai-grid table tbody {
+        }
+
+            .zai-grid table tbody tr td {
+                border: 1px solid #000;
+                padding: 2px 3px;
+            }
+
+            .zai-grid table tbody tr.even td {
+                background-color: #adcce633;
+            }
+
+            .zai-grid table tbody tr:hover td {
+                background-color: yellow;
+            }

@@ -1,44 +1,17 @@
 ﻿<div id="user-index">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h1>Our Users</h1>
-
-        <!-- Search -->
-        <form class="d-flex" role="search">
-            <input id="search" class="form-control me-2" type="search" placeholder="Search" aria-label="Search" /> 
-            <a id="reset" class="btn btn-outline-danger">
-                Reset
-            </a>
-        </form>
-
-        <div>
-            <label>Show</label>
-            <select id="pageSize"
-                    class="form-select w-auto">
-                <option value="15">
-                    15
-                </option>
-                <option value="20">
-                    20
-                </option>
-                <option value="50">
-                    50
-                </option>
-            </select>
-        </div>
-
-        <button class="btn btn-success"
-                data-bs-toggle="modal"
-                data-bs-target="#addUserModal">
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addUserModal"> 
             + Add User
         </button>
-
     </div>
-    <table class="table table-striped table-hover">
-        <thead>
-        </thead>
-        <tbody>
-        </tbody>
-    </table>
+
+    <div class="zai-grid" id="users">
+        <table class="table table-striped table-hover">
+            <thead></thead>
+            <tbody></tbody>
+        </table>
+    </div>
 
     <!-- Add User Modal -->
     <div class="modal fade" id="addUserModal" tabindex="-1">
@@ -46,16 +19,10 @@
             <div class="modal-content">
                 <form method="post" asp-action="AddUser">
                     <div class="modal-header">
+                        <h5 class="modal-title">Add New User</h5>
 
-                        <h5 class="modal-title">
-                            Add New User
-                        </h5>
-
-                        <button type="button"
-                                class="btn-close"
-                                data-bs-dismiss="modal">
+                        <button type="button" class="btn-close" data-bs-dismiss="modal">
                         </button>
-
                     </div>
                     <div class="modal-body">
 
@@ -92,17 +59,13 @@
                             <option value="">Select Gender</option>
                             <option>Male</option>
                             <option>Female</option>
-
                         </select>
                     </div>
                     <div class="modal-footer">
-                        <button type="submit"
-                                class="btn btn-success">
+                        <button type="submit" class="btn btn-success">
                             Add
                         </button>
-                        <button type="button"
-                                class="btn btn-secondary"
-                                data-bs-dismiss="modal">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                             Cancel
                         </button>
                     </div>
@@ -110,11 +73,6 @@
             </div>
         </div>
     </div>
-
-    <nav aria-label="Page navigation example">
-        <ul class="pagination justify-content-center">
-        </ul>
-    </nav>
 </div>
 
 @section scripts {
@@ -174,5 +132,6 @@
             ]
         };
     </script>
-    <script src="~/js/components/data-table.js"></script>
+    <script src="~/lib/zai-grid/zai-grid.js"></script>
 }
+

@@ -9,10 +9,13 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" />
     <link rel="stylesheet" href="~/WebApplication1.styles.css" />
+    <link href="~/lib/zai-grid/zai-grid.css" rel="stylesheet" />
     @await RenderSectionAsync("head", required: false)
 </head>
 <body>
-
+    <div class="loading-mask" style="">
+        <div class="loader"></div>
+    </div>
     @{
         var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
         var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
@@ -107,7 +110,12 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js"></script>
-
+    <script>
+            window.globalZaiOptions = {
+                pageSize: 5,
+                allowedSizes: [5, 15, 20, 50]
+            };
+    </script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
