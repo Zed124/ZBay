@@ -1,11 +1,15 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebApplication1.Classes;
 using WebApplication1.DAL.Entities;
+using WebApplication1.Mappings;
 using WebApplication1.Services;
+using WebApplication1.ViewModels;
 
 namespace WebApplication1.Controllers
 {
+    [Authorize]
     public class EmployeeController : Controller
     {
         private readonly IEmployeeService _employeeService;
@@ -49,6 +53,8 @@ namespace WebApplication1.Controllers
             var employees = query
                 .Skip((model.Page - 1) * model.PageSize)
                 .Take(model.PageSize)
+                .ToList()
+                .Select(x => x.ToViewModel())
                 .ToList();
 
             int totalPages = (int)Math.Ceiling(
@@ -62,9 +68,9 @@ namespace WebApplication1.Controllers
         }
 
         [HttpPost]
-        public IActionResult AddEmployee(Employee model)
+        public IActionResult AddEmployee(EmployeeViewModel model)
         {
-            _employeeService.Add(model);
+            _employeeService.Add(model.ToEntity());
 
             return RedirectToAction("Index");
         }
@@ -83,11 +89,11 @@ namespace WebApplication1.Controllers
                 return NotFound();
             }
 
-            return View(employee);
+            return View(employee.ToViewModel());
         }
 
         [HttpPost]
-        public IActionResult Edit(Employee model)
+        public IActionResult Edit(EmployeeViewModel model)
         {
             var employee = _employeeService.GetById(model.ID);
 
@@ -96,12 +102,8 @@ namespace WebApplication1.Controllers
                 return NotFound();
             }
 
-            employee.FirstName = model.FirstName;
-            employee.LastName = model.LastName;
-            employee.DateHired = model.DateHired;
-            employee.Position = model.Position;
-
-            _employeeService.Update(employee);
+            var updatedEmployee = model.ToEntity();
+            _employeeService.Update(updatedEmployee);
 
             return RedirectToAction("Index");
         }

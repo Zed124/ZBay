@@ -332,6 +332,11 @@ function updateSortUI() {
 //#region events...
 $(document).ready(function () {
 
+    let savedPageSize = __getCookie('pageSize');
+    if (savedPageSize != null) {
+        state.pageSize = parseInt(savedPageSize);
+    }
+
     buildControls(config);
     buildPaginationContainer(config);
     buildHeader(config);
@@ -352,6 +357,7 @@ $(document).ready(function () {
 
     document.getElementById("pageSize").addEventListener("change", function () {
         state.pageSize = parseInt(this.value);
+        __setCookie('pageSize', state.pageSize, 30);
         state.currentPage = 1;
         getDataFromServer(config);
     });

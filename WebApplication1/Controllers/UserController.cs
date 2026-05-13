@@ -1,12 +1,15 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using WebApplication1.Classes;
 using WebApplication1.DAL.Entities;
 using WebApplication1.Services;
+using WebApplication1.Mappings;
+using WebApplication1.ViewModels;
 
 namespace WebApplication1.Controllers
 {
+    [Authorize]
     public class UserController : Controller
     {
         private readonly IUserService _userService;
@@ -50,6 +53,8 @@ namespace WebApplication1.Controllers
             var users = query
                 .Skip((model.Page - 1) * model.PageSize)
                 .Take(model.PageSize)
+                .ToList()
+                .Select(x => x.ToViewModel())
                 .ToList();
 
             int totalPages = (int)Math.Ceiling(
@@ -63,9 +68,9 @@ namespace WebApplication1.Controllers
         }
 
         [HttpPost]
-        public IActionResult AddUser(User model)
+        public IActionResult AddUser(UserViewModel model)
         {
-            _userService.Add(model);
+            _userService.Add(model.ToEntity());
 
             return RedirectToAction("Index");
         }
@@ -84,11 +89,11 @@ namespace WebApplication1.Controllers
                 return NotFound();
             }
 
-            return View(user);
+            return View(user.ToViewModel());
         }
 
         [HttpPost]
-        public IActionResult Edit(User model)
+        public IActionResult Edit(UserViewModel model)
         {
             var user = _userService.GetById(model.ID);
 
@@ -97,14 +102,8 @@ namespace WebApplication1.Controllers
                 return NotFound();
             }
 
-            user.FirstName = model.FirstName;
-            user.LastName = model.LastName;
-            user.Email = model.Email;
-            user.MobileNo = model.MobileNo;
-            user.Age = model.Age;
-            user.Gender = model.Gender;
-
-            _userService.Update(user);
+            var updatedUser = model.ToEntity();
+            _userService.Update(updatedUser);
 
             return RedirectToAction("Index");
         }

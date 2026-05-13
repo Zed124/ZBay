@@ -1,9 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
-using System.Collections.Generic;
-using WebApplication1.Classes;
 using WebApplication1.Models;
-using Microsoft.AspNetCore.Http;
 
 namespace WebApplication1.Controllers
 {

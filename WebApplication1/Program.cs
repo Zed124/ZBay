@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.SqlServer;
 using WebApplication1.Data;
@@ -20,6 +21,13 @@ namespace WebApplication1
             builder.Services.AddDbContext<AppDbContext>(options => options.UseLazyLoadingProxies()
             .UseSqlServer(connectionString));
 
+            builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options =>
+            {
+                options.LoginPath = "/Account/Login";
+            });
+
+            builder.Services.AddAuthorization();
+
             builder.Services.AddScoped<IProductService, ProductService>();
             builder.Services.AddScoped<IEmployeeService, EmployeeService>();
             builder.Services.AddScoped<IUserService, UserService>();
@@ -35,7 +43,9 @@ namespace WebApplication1
             }
             app.UseRouting();
 
+            app.UseAuthentication();
             app.UseAuthorization();
+
 
             app.MapStaticAssets();
             app.MapControllerRoute(

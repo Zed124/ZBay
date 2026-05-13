@@ -1,11 +1,15 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebApplication1.Classes;
 using WebApplication1.DAL.Entities;
+using WebApplication1.Mappings;
 using WebApplication1.Models;
+using WebApplication1.ViewModels;
 
 namespace WebApplication1.Controllers
 {
+    [Authorize]
     public class ProductController : Controller
     {
         private readonly IProductService _productService;
@@ -47,15 +51,8 @@ namespace WebApplication1.Controllers
             var products = query
                 .Skip((model.Page - 1) * model.PageSize)
                 .Take(model.PageSize)
-                .Select(p => new ProductModel
-                {
-                    ID = p.ID,
-                    ProductName = p.ProductName,
-                    ProductType = p.ProductType,
-                    Quantity = p.Quantity,
-                    ProductionDate = p.ProductionDate,
-                    ExpirationDate = p.ExpirationDate
-                })
+                .ToList()
+                .Select(x => x.ToViewModel())
                 .ToList();
 
             int totalPages = (int)Math.Ceiling(
@@ -70,7 +67,7 @@ namespace WebApplication1.Controllers
 
         public IActionResult Add()
         {
-            var model = new ProductModel
+            var model = new ProductViewModel
             {
                 ProductName = "Product"
             };
@@ -78,7 +75,7 @@ namespace WebApplication1.Controllers
         }
 
         [HttpPost]
-        public IActionResult Add(ProductModel model)
+        public IActionResult Add(ProductViewModel model)
         {
             if (!ModelState.IsValid)
                 return View(model);
@@ -94,14 +91,7 @@ namespace WebApplication1.Controllers
                 return View(model);
             }
 
-            var product = new Product
-            {
-                ProductName = model.ProductName,
-                ProductType = model.ProductType,
-                Quantity = model.Quantity,
-                ProductionDate = model.ProductionDate,
-                ExpirationDate = model.ExpirationDate
-            };
+            var product = model.ToEntity();
 
             bool result = _productService.Add(product);
             if (result == false)
@@ -123,29 +113,18 @@ namespace WebApplication1.Controllers
             if (product == null)
                 return NotFound();
 
-            var model = new ProductModel
-            {
-                ID = product.ID,
-                ProductName = product.ProductName,
-                ProductType = product.ProductType,
-                Quantity = product.Quantity,
-                ProductionDate = product.ProductionDate,
-                ExpirationDate = product.ExpirationDate
-            };
+            var model = product.ToViewModel();
 
             return View(model);
         }
 
         [HttpPost]
-        public IActionResult Edit(ProductModel model)
+        public IActionResult Edit(ProductViewModel model)
         {
             if (!ModelState.IsValid)
                 return View(model);
 
-            if (!model.ID.HasValue)
-                return BadRequest();
-
-            var product = _productService.GetById(model.ID.Value);
+            var product = _productService.GetById(model.ID);
 
             if (product == null)
                 return NotFound();
@@ -160,11 +139,7 @@ namespace WebApplication1.Controllers
                 return View(model);
             }
 
-            product.ProductName = model.ProductName;
-            product.ProductType = model.ProductType;
-            product.Quantity = model.Quantity;
-            product.ProductionDate = model.ProductionDate;
-            product.ExpirationDate = model.ExpirationDate;
+            product.UpdateFromViewModel(model);
 
             _productService.Update(product);
 
