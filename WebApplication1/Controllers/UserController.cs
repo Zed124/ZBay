@@ -1,10 +1,9 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using DAL.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebApplication1.Classes;
-using WebApplication1.DAL.Entities;
-using WebApplication1.Services;
-using WebApplication1.Mappings;
+using DAL.Entities;
 using WebApplication1.ViewModels;
 
 namespace WebApplication1.Controllers
@@ -81,14 +80,11 @@ namespace WebApplication1.Controllers
             {
                 return BadRequest();
             }
-
             var user = _userService.GetById(id.Value);
-
             if (user == null)
             {
                 return NotFound();
             }
-
             return View(user.ToViewModel());
         }
 
@@ -101,7 +97,6 @@ namespace WebApplication1.Controllers
             {
                 return NotFound();
             }
-
             var updatedUser = model.ToEntity();
             _userService.Update(updatedUser);
 
@@ -115,7 +110,6 @@ namespace WebApplication1.Controllers
             {
                 return BadRequest();
             }
-
             _userService.Delete(id.Value);
 
             return RedirectToAction("Index");

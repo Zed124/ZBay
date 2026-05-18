@@ -2,18 +2,15 @@
 @{
     ViewData["Title"] = "Home Page";
 }
-@section head {
-   
-}
+
 <!-- page html -->
 <h1>Welcome to my Website!</h1>
 <p>Feel free to use the navigation menu to explore my website!</p>
 <h3>@User.Identity.Name</h3>
-<a asp-controller="Account"
-       asp-action="Logout"
-       class="btn btn-danger">
+<a asp-controller="Account" asp-action="Logout" class="btn btn-danger">
     Logout
 </a>
+
 @section scripts {
     <!-- page scripts -->
     <script>

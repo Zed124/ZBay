@@ -1,8 +1,8 @@
+using DAL;
+using DAL.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.SqlServer;
-using WebApplication1.Data;
-using WebApplication1.Services;
 
 namespace WebApplication1
 {
@@ -31,6 +31,7 @@ namespace WebApplication1
             builder.Services.AddScoped<IProductService, ProductService>();
             builder.Services.AddScoped<IEmployeeService, EmployeeService>();
             builder.Services.AddScoped<IUserService, UserService>();
+            builder.Services.AddScoped<IProductCategoryService, ProductCategoryService>();
 
             var app = builder.Build();
 

@@ -1,3 +1,7 @@
 <Solution>
-  <Project Path="WebApplication1/WebApplication1.csproj" />
+  <Project Path="DAL/DAL.csproj" Id="70472ce6-5697-4883-9280-816be4a2c785" />
+  <Project Path="WebApplication1/WebApplication1.csproj">
+    <BuildDependency Project="DAL/DAL.csproj" />
+  </Project>
+  <Project Path="WebApplication2/WebApplication2.csproj" Id="fd947c92-63e7-4a2e-bf3b-6429398e0af8" />
 </Solution>

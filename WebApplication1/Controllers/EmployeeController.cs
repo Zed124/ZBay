@@ -1,10 +1,10 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using DAL.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Collections.Immutable;
 using WebApplication1.Classes;
-using WebApplication1.DAL.Entities;
-using WebApplication1.Mappings;
-using WebApplication1.Services;
+using DAL.Entities;
 using WebApplication1.ViewModels;
 
 namespace WebApplication1.Controllers
@@ -50,19 +50,17 @@ namespace WebApplication1.Controllers
 
             int totalEmployees = query.Count();
 
-            var employees = query
+            List<EmployeeViewModel> models = query
                 .Skip((model.Page - 1) * model.PageSize)
                 .Take(model.PageSize)
-                .ToList()
-                .Select(x => x.ToViewModel())
-                .ToList();
+                .AsModels();
 
             int totalPages = (int)Math.Ceiling(
                 (double)totalEmployees / model.PageSize);
 
             return Json(new
             {
-                data = employees,
+                data = models,
                 totalPages = totalPages
             });
         }
@@ -71,7 +69,6 @@ namespace WebApplication1.Controllers
         public IActionResult AddEmployee(EmployeeViewModel model)
         {
             _employeeService.Add(model.ToEntity());
-
             return RedirectToAction("Index");
         }
 
@@ -81,30 +78,24 @@ namespace WebApplication1.Controllers
             {
                 return BadRequest();
             }
-
             var employee = _employeeService.GetById(id.Value);
-
             if (employee == null)
             {
                 return NotFound();
             }
-
-            return View(employee.ToViewModel());
+            return View(employee.ToModel());
         }
 
         [HttpPost]
         public IActionResult Edit(EmployeeViewModel model)
         {
             var employee = _employeeService.GetById(model.ID);
-
             if (employee == null)
             {
                 return NotFound();
             }
-
             var updatedEmployee = model.ToEntity();
             _employeeService.Update(updatedEmployee);
-
             return RedirectToAction("Index");
         }
 
@@ -115,9 +106,7 @@ namespace WebApplication1.Controllers
             {
                 return BadRequest();
             }
-
             _employeeService.Delete(id.Value);
-
             return RedirectToAction("Index");
         }
     }

@@ -2,10 +2,10 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebApplication1.Classes;
-using WebApplication1.DAL.Entities;
-using WebApplication1.Mappings;
+using DAL.Entities;
 using WebApplication1.Models;
 using WebApplication1.ViewModels;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace WebApplication1.Controllers
 {
@@ -13,10 +13,13 @@ namespace WebApplication1.Controllers
     public class ProductController : Controller
     {
         private readonly IProductService _productService;
+        private readonly IProductCategoryService _productCategoryService;
 
-        public ProductController(IProductService productService)
+        public ProductController(IProductService productService
+            , IProductCategoryService productCategoryService)
         {
             _productService = productService;
+            _productCategoryService = productCategoryService;
         }
 
         public IActionResult Index()
@@ -52,7 +55,7 @@ namespace WebApplication1.Controllers
                 .Skip((model.Page - 1) * model.PageSize)
                 .Take(model.PageSize)
                 .ToList()
-                .Select(x => x.ToViewModel())
+                .Select(x => x.ToModel())
                 .ToList();
 
             int totalPages = (int)Math.Ceiling(
@@ -64,9 +67,16 @@ namespace WebApplication1.Controllers
                 totalPages = totalPages
             });
         }
-
         public IActionResult Add()
         {
+            ViewBag.ProductCategories = _productCategoryService.GetAll()
+                .Select(c => new SelectListItem
+                {
+                    Value = c.ID.ToString(),
+                    Text = c.CategoryName
+                })
+                .ToList();
+
             var model = new ProductViewModel
             {
                 ProductName = "Product"
@@ -96,10 +106,8 @@ namespace WebApplication1.Controllers
             bool result = _productService.Add(product);
             if (result == false)
             {
-                // 
                 return View(model);
             }
-            // 
             return RedirectToAction("Index");
         }
 
@@ -113,7 +121,7 @@ namespace WebApplication1.Controllers
             if (product == null)
                 return NotFound();
 
-            var model = product.ToViewModel();
+            var model = product.ToModel();
 
             return View(model);
         }
@@ -139,7 +147,7 @@ namespace WebApplication1.Controllers
                 return View(model);
             }
 
-            product.UpdateFromViewModel(model);
+            product.UpdateFromModel(model);
 
             _productService.Update(product);
 

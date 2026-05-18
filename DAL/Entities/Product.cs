@@ -1,0 +1,16 @@
+﻿using System.ComponentModel.DataAnnotations.Schema;
+namespace DAL.Entities
+{
+    [Table("Product")]
+    public class Product
+    {
+        public int ID { get; set; }
+        public string ProductName { get; set; }
+        public string ProductType { get; set; }
+        public int Quantity { get; set; }
+        public DateTime ProductionDate { get; set; }
+        public DateTime ExpirationDate { get; set; }
+        public int ProductCategoryId { get; set; }
+        public ProductCategory ProductCategory { get; set; }
+    }
+}

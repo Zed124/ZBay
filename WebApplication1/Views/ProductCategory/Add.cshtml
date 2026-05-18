@@ -1,0 +1,16 @@
+﻿@model WebApplication1.ViewModels.ProductCategoryViewModel
+<h2 class="mt-3">Add Product Category</h2>
+<hr />
+<form method="post" action="/ProductCategory/Add">
+    @*     @Html.ValidationSummary() *@
+    <div class="row">
+        <div class="mb-3 col-xl-3">
+            <label class="form-label">Category Name</label>
+            <input value="@Model.CategoryName" type="text" name="CategoryName" class="form-control" />
+            <span asp-validation-for="CategoryName"></span>
+        </div>
+    </div>
+    <hr />
+    <button type="submit" class="btn btn-success">Save</button>
+    <a href="/ProductCategory/Index" class="btn btn-secondary">Cancel</a>
+</form>

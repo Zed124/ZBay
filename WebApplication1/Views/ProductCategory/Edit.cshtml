@@ -1,0 +1,18 @@
+﻿@model WebApplication1.ViewModels.ProductCategoryViewModel
+
+<h2>Edit Product Category</h2>
+
+<form action="/ProductCategory/Edit" method="post">
+
+    <input type="hidden" name="ID" value="@Model.ID" />
+
+    <div>
+        <label>Category Name</label>
+        <input class="form-control" type="text" name="CategoryName" value="@Model.CategoryName" />
+        <span asp-validation-for="CategoryName"></span>
+    </div>
+    <br />
+
+    <button type="submit" class="btn btn-success">Save</button>
+
+</form>

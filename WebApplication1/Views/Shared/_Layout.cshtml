@@ -80,6 +80,12 @@
                             </a>
                         </li>
 
+                        <li class="nav-item">
+                            <a class="nav-link" href="~/ProductCategory/Index">
+                                Our Categories
+                            </a>
+                        </li>
+
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
                                 More
@@ -119,7 +125,7 @@
     <script>
             window.globalZaiOptions = {
                 pageSize: 5,
-                allowedSizes: [5, 15, 20, 50]
+                allowedSizes: [5, 15, 20, 50, 100]
             };
     </script>
     @await RenderSectionAsync("Scripts", required: false)
