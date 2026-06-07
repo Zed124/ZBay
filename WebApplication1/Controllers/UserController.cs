@@ -1,9 +1,9 @@
-﻿using DAL.Services;
+﻿using DAL.Entities;
+using DAL.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebApplication1.Classes;
-using DAL.Entities;
 using WebApplication1.ViewModels;
 
 namespace WebApplication1.Controllers
@@ -52,7 +52,7 @@ namespace WebApplication1.Controllers
             var users = query
                 .Skip((model.Page - 1) * model.PageSize)
                 .Take(model.PageSize)
-                .ToList()
+                .AsEnumerable()
                 .Select(x => x.ToViewModel())
                 .ToList();
 
@@ -69,7 +69,17 @@ namespace WebApplication1.Controllers
         [HttpPost]
         public IActionResult AddUser(UserViewModel model)
         {
-            _userService.Add(model.ToEntity());
+            User entity = new User
+            {
+                FirstName = model.FirstName,
+                LastName = model.LastName,
+                Email = model.Email,
+                MobileNo = model.MobileNo,
+                Age = model.Age,
+                Gender = model.Gender
+            };
+
+            _userService.Add(entity);
 
             return RedirectToAction("Index");
         }
@@ -92,13 +102,19 @@ namespace WebApplication1.Controllers
         public IActionResult Edit(UserViewModel model)
         {
             var user = _userService.GetById(model.ID);
-
             if (user == null)
             {
                 return NotFound();
             }
-            var updatedUser = model.ToEntity();
-            _userService.Update(updatedUser);
+
+            user.FirstName = model.FirstName;
+            user.LastName = model.LastName;
+            user.Email = model.Email;
+            user.MobileNo = model.MobileNo;
+            user.Age = model.Age;
+            user.Gender = model.Gender;
+
+            _userService.Update(user);
 
             return RedirectToAction("Index");
         }
@@ -110,8 +126,12 @@ namespace WebApplication1.Controllers
             {
                 return BadRequest();
             }
-            _userService.Delete(id.Value);
-
+            var user = _userService.GetAll().FirstOrDefault(u => u.ID == id);
+            if (user == null)
+            {
+                return NotFound();
+            }
+            _userService.Delete(user);
             return RedirectToAction("Index");
         }
     }

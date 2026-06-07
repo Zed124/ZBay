@@ -5,7 +5,11 @@
 <form action="/Product/Edit" method="post">
 
     <input type="hidden" name="ID" value="@Model.ID" />
-
+    <div>
+        <label>Product Category</label>
+        <select asp-for="ProductCategoryId" asp-items="ViewBag.ProductCategories" class="form-select">
+        </select>
+    </div>
     <div>
         <label>Product Name</label>
         <input class="form-control" type="text" name="ProductName" value="@Model.ProductName" />

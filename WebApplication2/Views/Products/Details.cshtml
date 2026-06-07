@@ -24,56 +24,34 @@
 }
 
 <div class="container mt-5">
-    <a asp-controller="Products"
-       asp-action="Index"
-       class="btn btn-outline-secondary mb-4">
-
+    <a asp-controller="Products" asp-action="Index" class="btn btn-outline-secondary mb-4">
         ← Back to Products
-
     </a>
 
     <div class="row">
-
         <!-- Image -->
         <div class="col-md-6">
-
-            <img src="@imageUrl"
-                 class="img-fluid rounded shadow-sm" />
-
+            <img src="@imageUrl" class="img-fluid rounded shadow-sm"/>
         </div>
-
         <!-- Product Info -->
         <div class="col-md-6">
-
             <h1 class="fw-bold mb-3">
                 @Model.ProductName
             </h1>
-
             <h4 class="text-primary mb-4">
                 @Model.ProductCategory.CategoryName
             </h4>
-
             <p class="mb-2">
                 <strong>Type:</strong>
                 @Model.ProductType
             </p>
-
             <p class="mb-2">
                 <strong>Quantity:</strong>
                 @Model.Quantity
             </p>
-
-            <p class="mb-4">
-                <strong>Expiration Date:</strong>
-                @Model.ExpirationDate.ToShortDateString()
-            </p>
-
             <button class="btn btn-primary btn-lg px-4">
                 Add To Cart
             </button>
-
         </div>
-
     </div>
-
 </div>

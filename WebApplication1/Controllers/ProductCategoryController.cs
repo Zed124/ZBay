@@ -89,11 +89,6 @@ namespace WebApplication1.Controllers
 
             var product = model.ToEntity();
 
-            bool result = _productCategoryService.Add(product);
-            if (result == false)
-            {
-                return View(model);
-            }
             return RedirectToAction("Index");
         }
 
@@ -143,13 +138,18 @@ namespace WebApplication1.Controllers
         public IActionResult Delete(int? id)
         {
             if (!id.HasValue)
+            {
                 return BadRequest();
+            }
 
-            bool result = _productCategoryService.Delete(id.Value);
-            if (!result)
+            var product = _productCategoryService.GetById(id.Value);
+
+            if (product == null)
             {
                 return NotFound();
             }
+
+            _productCategoryService.Delete(id.Value);
 
             return RedirectToAction("Index");
         }

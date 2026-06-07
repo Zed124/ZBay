@@ -22,31 +22,20 @@ public class ProductService : IProductService
         return _table.FirstOrDefault(p => p.ID == id);
     }
 
-    public bool Add(Product product)
+    public void Add(Product product)
     {
         _table.Add(product);
-        int result =_context.SaveChanges();
-        return result > 0 ? true : false;
-    }
-
-    public bool Update(Product product)
-    {
-        _table.Update(product);
         _context.SaveChanges();
-
-        int result = _context.SaveChanges();
-        return result > 0 ? true : false;
     }
 
-    public bool Delete(int id)
+    public void Update(Product product)
     {
-        var product = _table.FirstOrDefault(p => p.ID == id);
-        if (product != null)
-        {
-            _table.Remove(product);
-            int result = _context.SaveChanges();
-            return result > 0 ? true : false;
-        }
-        return false;
+        _context.SaveChanges();
+    }
+
+    public void Delete(Product product)
+    {
+        _table.Remove(product);
+        _context.SaveChanges();
     }
 }

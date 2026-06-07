@@ -158,7 +158,6 @@
              data-bs-ride="carousel">
 
             <div class="carousel-inner">
-
                 @{
                     var groupedProducts =
                         Model.Select((product, index) => new
@@ -175,86 +174,52 @@
                     var group = groupedProducts[i];
 
                     <div class="carousel-item @(i == 0 ? "active" : "")">
-
                         <div class="row">
-
                             @foreach (var item in group)
                             {
                                 string imageUrl = "";
-
                                 switch (item.product.ProductCategory.CategoryName)
                                 {
                                     case "Laptops":
                                         imageUrl = "https://images.unsplash.com/photo-1496181133206-80ce9b88a853";
                                         break;
-
                                     case "Smartphones":
                                         imageUrl = "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9";
                                         break;
-
                                     case "Computer Parts":
                                         imageUrl = "https://images.unsplash.com/photo-1591799265444-d66432b91588";
                                         break;
-
                                     default:
                                         imageUrl = "https://placehold.co/600x400";
                                         break;
                                 }
-
                                 <div class="col-md-4">
-
                                     <div class="card border-0 shadow-sm product-card">
-
-                                        <img src="@imageUrl"
-                                             class="card-img-top"
-                                             style="height:220px; object-fit:cover;" />
-
+                                        <img src="@imageUrl" class="card-img-top" style="height:220px; object-fit:cover;" />
                                         <div class="card-body">
-
                                             <h5 class="fw-bold">
                                                 @item.product.ProductName
                                             </h5>
-
                                             <p class="text-muted">
                                                 @item.product.ProductCategory.CategoryName
                                             </p>
-
                                         </div>
-
                                     </div>
-
                                 </div>
                             }
-
                         </div>
-
                     </div>
                 }
-
             </div>
 
             <!-- Buttons -->
-
-            <button class="carousel-control-prev"
-                    type="button"
-                    data-bs-target="#featuredCarousel"
-                    data-bs-slide="prev">
-
+            <button class="carousel-control-prev" type="button" data-bs-target="#featuredCarousel" data-bs-slide="prev">
                 <span class="carousel-control-prev-icon"></span>
-
             </button>
 
-            <button class="carousel-control-next"
-                    type="button"
-                    data-bs-target="#featuredCarousel"
-                    data-bs-slide="next">
-
+            <button class="carousel-control-next" type="button" data-bs-target="#featuredCarousel" data-bs-slide="next">
                 <span class="carousel-control-next-icon"></span>
-
             </button>
-
         </div>
-
     </div>
-
 </div>

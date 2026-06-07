@@ -19,22 +19,13 @@ namespace DAL.Services
             return _table;
         }
 
-        public User? GetById(int id)
+        public User GetById(int id)
         {
             return _table.FirstOrDefault(u => u.ID == id);
         }
 
-        public void Add(User model)
+        public void Add(User entity)
         {
-            var entity = new User();
-
-            entity.FirstName = model.FirstName;
-            entity.LastName = model.LastName;
-            entity.Email = model.Email;
-            entity.MobileNo = model.MobileNo;
-            entity.Age = model.Age;
-            entity.Gender = model.Gender;
-
             _table.Add(entity);
             _context.SaveChanges();
         }
@@ -56,15 +47,10 @@ namespace DAL.Services
             }
         }
 
-        public void Delete(int id)
+        public void Delete(User entity)
         {
-            var user = _table.FirstOrDefault(u => u.ID == id);
-
-            if (user != null)
-            {
-                _table.Remove(user);
-                _context.SaveChanges();
-            }
+            _table.Remove(entity);
+            _context.SaveChanges();
         }
     }
 }

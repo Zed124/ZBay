@@ -16,10 +16,10 @@ public class EmployeeService : IEmployeeService
 
         public IQueryable<Employee> GetAll()
         {
-            return _table.AsQueryable();
+            return _table;
         }
 
-        public Employee? GetById(int id)
+        public Employee GetById(int id)
         {
             return _table.FirstOrDefault(u => u.ID == id);
         }
@@ -30,29 +30,24 @@ public class EmployeeService : IEmployeeService
             _context.SaveChanges();
         }
 
-        public void Update(Employee employee)
+        public void Update(Employee model)
         {
-            var user = _table.FirstOrDefault(u => u.ID == employee.ID);
+            var user = _table.FirstOrDefault(u => u.ID == model.ID);
 
             if (user != null)
             {
-                user.FirstName = employee.FirstName;
-                user.LastName = employee.LastName;
-                user.DateHired = employee.DateHired;
-                user.Position = employee.Position;
+                user.FirstName = model.FirstName;
+                user.LastName = model.LastName;
+                user.DateHired = model.DateHired;
+                user.Position = model.Position;
 
                 _context.SaveChanges();
             }
         }
 
-        public void Delete(int id)
+        public void Delete(Employee entity)
         {
-            var user = _table.FirstOrDefault(u => u.ID == id);
-
-            if (user != null)
-            {
-                _table.Remove(user);
+                _table.Remove(entity);
                 _context.SaveChanges();
-            }
         }
     }

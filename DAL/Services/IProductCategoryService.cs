@@ -4,7 +4,7 @@ public interface IProductCategoryService
 {
     IQueryable<ProductCategory> GetAll();
     ProductCategory GetById(int id);
-    bool Add(ProductCategory product);
-    bool Update(ProductCategory product);
-    bool Delete(int id);
+    void Add(ProductCategory product);
+    void Update(ProductCategory product);
+    void Delete(int id);
 }

@@ -62,7 +62,8 @@ namespace WebApplication1
                 ProductType = source.ProductType,
                 Quantity = source.Quantity,
                 ProductionDate = source.ProductionDate,
-                ExpirationDate = source.ExpirationDate
+                ExpirationDate = source.ExpirationDate,
+                ProductCategoryId = source.ProductCategoryId
             };
 
             return target;
@@ -77,20 +78,21 @@ namespace WebApplication1
                 ProductType = source.ProductType,
                 Quantity = source.Quantity,
                 ProductionDate = source.ProductionDate,
-                ExpirationDate = source.ExpirationDate
+                ExpirationDate = source.ExpirationDate,
+                ProductCategoryId = source.ProductCategoryId
             };
 
             return target;
         }
 
-        public static void UpdateFromModel(this Product source, ProductViewModel arget)
+        public static void UpdateFromModel(this Product source, ProductViewModel target)
         {
-            source.ProductName = arget.ProductName;
-            source.ProductType = arget.ProductType;
-            source.Quantity = arget.Quantity;
-            source.ProductionDate = arget.ProductionDate;
-            source.ExpirationDate = arget.ExpirationDate;
-            source.ProductCategoryId = arget.ProductCategoryId;
+            source.ProductName = target.ProductName;
+            source.ProductType = target.ProductType;
+            source.Quantity = target.Quantity;
+            source.ProductionDate = target.ProductionDate;
+            source.ExpirationDate = target.ExpirationDate;
+            source.ProductCategoryId = target.ProductCategoryId;
         }
         
         #endregion
@@ -110,21 +112,6 @@ namespace WebApplication1
                 Gender = source.Gender
             };
 
-            return target;
-        }
-
-        public static User ToEntity(this UserViewModel source)
-        {
-            var target =  new User
-            {
-                ID = source.ID,
-                FirstName = source.FirstName,
-                LastName = source.LastName,
-                Email = source.Email,
-                MobileNo = source.MobileNo,
-                Age = source.Age,
-                Gender = source.Gender
-            };
             return target;
         }
 

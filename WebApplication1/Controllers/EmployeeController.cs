@@ -2,7 +2,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using System.Collections.Immutable;
 using WebApplication1.Classes;
 using DAL.Entities;
 using WebApplication1.ViewModels;
@@ -53,7 +52,9 @@ namespace WebApplication1.Controllers
             List<EmployeeViewModel> models = query
                 .Skip((model.Page - 1) * model.PageSize)
                 .Take(model.PageSize)
-                .AsModels();
+                .AsEnumerable()
+                .Select(x => x.ToModel())
+                .ToList();
 
             int totalPages = (int)Math.Ceiling(
                 (double)totalEmployees / model.PageSize);
@@ -68,7 +69,15 @@ namespace WebApplication1.Controllers
         [HttpPost]
         public IActionResult AddEmployee(EmployeeViewModel model)
         {
-            _employeeService.Add(model.ToEntity());
+            Employee employee = new Employee
+            {
+                FirstName = model.FirstName,
+                LastName = model.LastName,
+                DateHired = model.DateHired,
+                Position = model.Position
+            };
+
+            _employeeService.Add(employee);
             return RedirectToAction("Index");
         }
 
@@ -90,12 +99,19 @@ namespace WebApplication1.Controllers
         public IActionResult Edit(EmployeeViewModel model)
         {
             var employee = _employeeService.GetById(model.ID);
+
             if (employee == null)
             {
                 return NotFound();
             }
-            var updatedEmployee = model.ToEntity();
-            _employeeService.Update(updatedEmployee);
+
+            employee.FirstName = model.FirstName;
+            employee.LastName = model.LastName;
+            employee.DateHired = model.DateHired;
+            employee.Position = model.Position;
+
+            _employeeService.Update(employee);
+
             return RedirectToAction("Index");
         }
 
@@ -106,7 +122,12 @@ namespace WebApplication1.Controllers
             {
                 return BadRequest();
             }
-            _employeeService.Delete(id.Value);
+            var employee = _employeeService.GetById(id.Value);
+            if (employee == null)
+            {
+                return NotFound();
+            }
+            _employeeService.Delete(employee);
             return RedirectToAction("Index");
         }
     }

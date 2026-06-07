@@ -54,7 +54,7 @@ namespace WebApplication1.Controllers
             var products = query
                 .Skip((model.Page - 1) * model.PageSize)
                 .Take(model.PageSize)
-                .ToList()
+                .AsEnumerable()
                 .Select(x => x.ToModel())
                 .ToList();
 
@@ -102,12 +102,8 @@ namespace WebApplication1.Controllers
             }
 
             var product = model.ToEntity();
+            _productService.Add(product);
 
-            bool result = _productService.Add(product);
-            if (result == false)
-            {
-                return View(model);
-            }
             return RedirectToAction("Index");
         }
 
@@ -120,6 +116,14 @@ namespace WebApplication1.Controllers
 
             if (product == null)
                 return NotFound();
+
+            ViewBag.ProductCategories = _productCategoryService.GetAll()
+                .Select(c => new SelectListItem
+                {
+                    Value = c.ID.ToString(),
+                    Text = c.CategoryName
+                })
+                .ToList();
 
             var model = product.ToModel();
 
@@ -159,11 +163,12 @@ namespace WebApplication1.Controllers
             if (!id.HasValue)
                 return BadRequest();
 
-            bool result = _productService.Delete(id.Value);
-            if (!result)
-            {
+            var product = _productService.GetById(id.Value);
+
+            if (product == null)
                 return NotFound();
-            }
+
+            _productService.Delete(product);
 
             return RedirectToAction("Index");
         }
