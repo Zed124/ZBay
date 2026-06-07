@@ -1,5 +1,5 @@
 ﻿using DAL.Entities;
-using DAL.Services;
+using DAL.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -52,7 +52,6 @@ namespace WebApplication1.Controllers
             var users = query
                 .Skip((model.Page - 1) * model.PageSize)
                 .Take(model.PageSize)
-                .AsEnumerable()
                 .Select(x => x.ToViewModel())
                 .ToList();
 

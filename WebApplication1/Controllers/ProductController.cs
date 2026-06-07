@@ -6,6 +6,7 @@ using DAL.Entities;
 using WebApplication1.Models;
 using WebApplication1.ViewModels;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using DAL.Services.Interfaces;
 
 namespace WebApplication1.Controllers
 {
@@ -54,7 +55,6 @@ namespace WebApplication1.Controllers
             var products = query
                 .Skip((model.Page - 1) * model.PageSize)
                 .Take(model.PageSize)
-                .AsEnumerable()
                 .Select(x => x.ToModel())
                 .ToList();
 

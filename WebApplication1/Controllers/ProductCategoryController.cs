@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using DAL.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebApplication1.Classes;
@@ -78,16 +79,15 @@ namespace WebApplication1.Controllers
 
             var existing = _productCategoryService
                 .GetAll()
-                .Where(x => x.ID > 5)
                 .FirstOrDefault(p => p.CategoryName == model.CategoryName);
 
             if (existing != null)
             {
-                ModelState.AddModelError("ProductName", "Product already exists!");
+                ModelState.AddModelError("CategoryName", "Category already exists!");
                 return View(model);
             }
 
-            var product = model.ToEntity();
+            var category = model.ToEntity();
 
             return RedirectToAction("Index");
         }
@@ -97,12 +97,12 @@ namespace WebApplication1.Controllers
             if (!id.HasValue)
                 return BadRequest();
 
-            var product = _productCategoryService.GetById(id.Value);
+            var category = _productCategoryService.GetById(id.Value);
 
-            if (product == null)
+            if (category == null)
                 return NotFound();
 
-            var model = product.ToModel();
+            var model = category.ToModel();
 
             return View(model);
         }
@@ -113,9 +113,9 @@ namespace WebApplication1.Controllers
             if (!ModelState.IsValid)
                 return View(model);
 
-            var product = _productCategoryService.GetById(model.ID);
+            var category = _productCategoryService.GetById(model.ID);
 
-            if (product == null)
+            if (category == null)
                 return NotFound();
 
             var existing = _productCategoryService
@@ -128,9 +128,9 @@ namespace WebApplication1.Controllers
                 return View(model);
             }
 
-            product.UpdateFromModel(model);
+            category.UpdateFromModel(model);
 
-            _productCategoryService.Update(product);
+            _productCategoryService.Update(category);
 
             return RedirectToAction("Index");
         }
@@ -142,14 +142,13 @@ namespace WebApplication1.Controllers
                 return BadRequest();
             }
 
-            var product = _productCategoryService.GetById(id.Value);
+            var category = _productCategoryService.GetById(id.Value);
 
-            if (product == null)
+            if (category == null)
             {
                 return NotFound();
             }
-
-            _productCategoryService.Delete(id.Value);
+                _productCategoryService.Delete(category);
 
             return RedirectToAction("Index");
         }

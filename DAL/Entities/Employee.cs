@@ -3,7 +3,7 @@ namespace DAL.Entities
 
 {
     [Table("Employee")]
-    public class Employee
+    public class Employee : BaseEntity
     {
             public int ID { get; set; }
             public string FirstName { get; set; }

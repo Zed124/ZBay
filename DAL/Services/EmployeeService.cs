@@ -1,53 +1,43 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using DAL;
-using DAL.Services;
 using DAL.Entities;
+using DAL.Services.Interfaces;
 
-public class EmployeeService : IEmployeeService
+namespace DAL.Services;
+
+public class EmployeeService : BaseService, IEmployeeService
+{
+    private readonly DbSet<Employee> _table;
+
+    public EmployeeService(AppDbContext context) : base(context)
     {
-        private readonly AppDbContext _context;
-        private readonly DbSet<Employee> _table;
-
-        public EmployeeService(AppDbContext context)
-        {
-            _context = context;
-            _table = _context.Set<Employee>();
-        }
-
-        public IQueryable<Employee> GetAll()
-        {
-            return _table;
-        }
-
-        public Employee GetById(int id)
-        {
-            return _table.FirstOrDefault(u => u.ID == id);
-        }
-
-        public void Add(Employee employee)
-        {
-            _table.Add(employee);
-            _context.SaveChanges();
-        }
-
-        public void Update(Employee model)
-        {
-            var user = _table.FirstOrDefault(u => u.ID == model.ID);
-
-            if (user != null)
-            {
-                user.FirstName = model.FirstName;
-                user.LastName = model.LastName;
-                user.DateHired = model.DateHired;
-                user.Position = model.Position;
-
-                _context.SaveChanges();
-            }
-        }
-
-        public void Delete(Employee entity)
-        {
-                _table.Remove(entity);
-                _context.SaveChanges();
-        }
+        _table = _context.Set<Employee>();
     }
+
+    public IQueryable<Employee> GetAll()
+    {
+        return _table;
+    }
+
+    public Employee GetById(int? id)
+    {
+        return _table.FirstOrDefault(u => u.ID == id);
+    }
+
+    public void Add(Employee entity)
+    {
+        _table.Add(entity);
+        _context.SaveChanges();
+    }
+
+    public void Update(Employee entity)
+    {
+        _context.SaveChanges();
+    }
+
+    public void Delete(Employee entity)
+    {
+        _table.Remove(entity);
+        _context.SaveChanges();
+    }
+}

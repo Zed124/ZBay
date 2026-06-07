@@ -2,7 +2,7 @@
 namespace DAL.Entities
 {
     [Table("ProductCategory")]
-    public class ProductCategory
+    public class ProductCategory : BaseEntity
     {
         public int ID { get; set; }
         public string CategoryName { get; set; }

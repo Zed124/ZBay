@@ -1,5 +1,6 @@
 using DAL;
 using DAL.Services;
+using DAL.Services.Interfaces;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.SqlServer;

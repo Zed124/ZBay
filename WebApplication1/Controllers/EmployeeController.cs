@@ -1,10 +1,10 @@
-﻿using DAL.Services;
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebApplication1.Classes;
 using DAL.Entities;
 using WebApplication1.ViewModels;
+using DAL.Services.Interfaces;
 
 namespace WebApplication1.Controllers
 {
@@ -52,7 +52,6 @@ namespace WebApplication1.Controllers
             List<EmployeeViewModel> models = query
                 .Skip((model.Page - 1) * model.PageSize)
                 .Take(model.PageSize)
-                .AsEnumerable()
                 .Select(x => x.ToModel())
                 .ToList();
 

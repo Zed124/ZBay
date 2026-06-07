@@ -1,15 +1,16 @@
 ﻿using DAL;
 using DAL.Entities;
+using DAL.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
-public class ProductCategoryService : IProductCategoryService
+namespace DAL.Services;
+
+public class ProductCategoryService : BaseService, IProductCategoryService
 {
-    private readonly AppDbContext _context;
     private readonly DbSet<ProductCategory> _table;
 
-    public ProductCategoryService(AppDbContext context)
+    public ProductCategoryService(AppDbContext context) : base(context)
     {
-        _context = context;
         _table = _context.Set<ProductCategory>();
     }
 
@@ -18,32 +19,26 @@ public class ProductCategoryService : IProductCategoryService
         return _table;
     }
 
-    public ProductCategory GetById(int id)
+    public ProductCategory GetById(int? id)
     {
         return _table.FirstOrDefault(p => p.ID == id);
     }
 
-    public void Add(ProductCategory product)
+    public void Add(ProductCategory entity)
     {
-        _table.Add(product);
+        _table.Add(entity);
         _context.SaveChanges();
     }
 
-    public void Update(ProductCategory product)
+    public void Update(ProductCategory entity)
     {
-        _table.Update(product);
+        _table.Update(entity);
         _context.SaveChanges();
-
-
     }
 
-    public void Delete(int id)
+    public void Delete(ProductCategory entity)
     {
-        var product = _table.FirstOrDefault(p => p.ID == id);
-        if (product != null)
-        {
-            _table.Remove(product);
+            _table.Remove(entity);
             _context.SaveChanges();
-        }
     }
 }
