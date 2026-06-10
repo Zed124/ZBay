@@ -63,7 +63,9 @@ namespace WebApplication1
                 Quantity = source.Quantity,
                 ProductionDate = source.ProductionDate,
                 ExpirationDate = source.ExpirationDate,
-                ProductCategoryId = source.ProductCategoryId
+                ProductCategoryId = source.ProductCategoryId,
+                IsFeatured = source.IsFeatured,
+                ProductCategoryName = source.ProductCategory.CategoryName
             };
 
             return target;
@@ -79,12 +81,12 @@ namespace WebApplication1
                 Quantity = source.Quantity,
                 ProductionDate = source.ProductionDate,
                 ExpirationDate = source.ExpirationDate,
-                ProductCategoryId = source.ProductCategoryId
+                ProductCategoryId = source.ProductCategoryId,
+                IsFeatured = source.IsFeatured
             };
 
             return target;
         }
-
         public static void UpdateFromModel(this Product source, ProductViewModel target)
         {
             source.ProductName = target.ProductName;
@@ -93,8 +95,9 @@ namespace WebApplication1
             source.ProductionDate = target.ProductionDate;
             source.ExpirationDate = target.ExpirationDate;
             source.ProductCategoryId = target.ProductCategoryId;
+            source.IsFeatured = target.IsFeatured;
         }
-        
+
         #endregion
 
         #region User...

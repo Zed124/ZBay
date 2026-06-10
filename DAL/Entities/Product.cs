@@ -12,5 +12,6 @@ namespace DAL.Entities
         public DateTime ExpirationDate { get; set; }
         public int ProductCategoryId { get; set; }
         public virtual ProductCategory ProductCategory { get; set; }
+        public bool IsFeatured { get; set; }
     }
 }

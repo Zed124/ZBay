@@ -189,9 +189,15 @@ function buildBody(data, config) {
 
         config.columns.forEach(column => {
             let value = item[column.key];
+
+            if (typeof value === 'boolean') {
+                value = value ? 'Yes' : 'No';
+            }
+
             if (typeof value === 'string' && value.includes('T00:00:00')) {
                 value = value.split('T')[0];
             }
+
             html += `<td>${value}</td>`;
         });
         html += '</tr>';

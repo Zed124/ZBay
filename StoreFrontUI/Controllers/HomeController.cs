@@ -1,3 +1,4 @@
+using DAL.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 using WebApplication2.Models;
@@ -15,6 +16,7 @@ namespace WebApplication2.Controllers
         public IActionResult Index()
         {
             var featuredProducts = _productService.GetAll()
+                .Where(p => p.IsFeatured)
                 .Take(6)
                 .ToList();
 

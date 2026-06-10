@@ -1,49 +1,119 @@
 ﻿@model WebApplication1.ViewModels.ProductViewModel
 
-<h2>Edit Product</h2>
+<h2 class="mt-3 text-center">Edit Product</h2>
 
-<form action="/Product/Edit" method="post">
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
 
-    <input type="hidden" name="ID" value="@Model.ID" />
-    <div>
-        <label>Product Category</label>
-        <select asp-for="ProductCategoryId" asp-items="ViewBag.ProductCategories" class="form-select">
-        </select>
+                    <form method="post" action="/Product/Edit">
+
+                        @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+
+                        <input type="hidden" name="ID" value="@Model.ID" />
+
+                        <div class="row">
+                            <div class="mb-3 col-xl-3">
+                                <label class="form-label">Product Category</label>
+
+                                <select asp-for="ProductCategoryId"
+                                        asp-items="ViewBag.ProductCategories"
+                                        class="form-control">
+                                </select>
+
+                                <span asp-validation-for="ProductCategoryId"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 col-lg-4">
+                                <label class="form-label">Product Name</label>
+
+                                <input value="@Model.ProductName"
+                                       type="text"
+                                       name="ProductName"
+                                       class="form-control" />
+
+                                <span asp-validation-for="ProductName"></span>
+                            </div>
+
+                            <div class="col-md-6 col-lg-4">
+                                <label class="form-label">Product Type</label>
+
+                                <input value="@Model.ProductType"
+                                       type="text"
+                                       name="ProductType"
+                                       class="form-control" />
+
+                                <span asp-validation-for="ProductType"></span>
+                            </div>
+
+                            <div class="col-md-6 col-lg-4">
+                                <label class="form-label">Quantity</label>
+
+                                <input value="@Model.Quantity"
+                                       type="number"
+                                       name="Quantity"
+                                       class="form-control" />
+
+                                <span asp-validation-for="Quantity"></span>
+                            </div>
+                        </div>
+
+                        <br />
+
+                        <div class="row">
+                            <div class="col-md-6 col-lg-3">
+                                <label class="form-label">Production Date</label>
+
+                                <input type="date"
+                                       name="ProductionDate"
+                                       value="@Model.ProductionDate.ToString("yyyy-MM-dd")"
+                                       class="form-control" />
+
+                                <span asp-validation-for="ProductionDate"></span>
+                            </div>
+
+                            <div class="col-md-6 col-lg-3">
+                                <label class="form-label">Expiration Date</label>
+
+                                <input type="date"
+                                       name="ExpirationDate"
+                                       value="@Model.ExpirationDate.ToString("yyyy-MM-dd")"
+                                       class="form-control" />
+
+                                <span asp-validation-for="ExpirationDate"></span>
+                            </div>
+                        </div>
+
+                        <br />
+
+                        <div class="form-check">
+                            <input asp-for="IsFeatured" class="form-check-input" />
+
+                            <label asp-for="IsFeatured" class="form-check-label">
+                                Featured Product
+                            </label>
+
+                            <span asp-validation-for="IsFeatured" class="text-danger"></span>
+                        </div>
+
+                        <hr />
+
+                        <button type="submit" class="btn btn-success">
+                            Save
+                        </button>
+
+                        <a href="/Product/Index" class="btn btn-secondary">
+                            Cancel
+                        </a>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
     </div>
-    <div>
-        <label>Product Name</label>
-        <input class="form-control" type="text" name="ProductName" value="@Model.ProductName" />
-        <span asp-validation-for="ProductName"></span>
-    </div>
-
-    <div>
-        <label>Product Type</label>
-        <input class="form-control" type="text" name="ProductType" value="@Model.ProductType" />
-        <span asp-validation-for="ProductType"></span></span>
-    </div>
-
-    <div>
-        <label>Quantity</label>
-        <input class="form-control" type="number" name="Quantity" value="@Model.Quantity" />
-        <span asp-validation-for="Quantity"></span>
-    </div>
-
-    <div>
-        <label>Production Date</label>
-        <input class="form-control" type="date" name="ProductionDate"
-               value="@Model.ProductionDate.ToString("yyyy-MM-dd")" />
-        <span asp-validation-for="ProductionDate"></span>
-    </div>
-
-    <div>
-        <label>Expiration Date</label>
-        <input class="form-control" type="date" name="ExpirationDate"
-               value="@Model.ExpirationDate.ToString("yyyy-MM-dd")" />
-        <span asp-validation-for="ExpirationDate"></span>
-    </div>
-
-    <br />
-
-    <button type="submit" class="btn btn-success">Save</button>
-
-</form>
+</div>

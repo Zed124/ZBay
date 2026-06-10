@@ -2,8 +2,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebApplication1.Classes;
-using DAL.Entities;
-using WebApplication1.Models;
 using WebApplication1.ViewModels;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using DAL.Services.Interfaces;
@@ -58,8 +56,7 @@ namespace WebApplication1.Controllers
                 .Select(x => x.ToModel())
                 .ToList();
 
-            int totalPages = (int)Math.Ceiling(
-                (double)totalProducts / model.PageSize);
+            int totalPages = (int)Math.Ceiling((double)totalProducts / model.PageSize);
 
             return Json(new
             {
@@ -88,7 +85,10 @@ namespace WebApplication1.Controllers
         public IActionResult Add(ProductViewModel model)
         {
             if (!ModelState.IsValid)
+            {
+                LoadCategories();
                 return View(model);
+            }
 
             var existing = _productService
                 .GetAll()
@@ -98,7 +98,31 @@ namespace WebApplication1.Controllers
             if (existing != null)
             {
                 ModelState.AddModelError("ProductName", "Product already exists!");
+                LoadCategories();
                 return View(model);
+            }
+
+            if (model.IsFeatured)
+            {
+                int featuredCount = _productService
+                    .GetAll()
+                    .Count(p => p.IsFeatured);
+
+                if (featuredCount >= 6)
+                {
+                    ModelState.AddModelError("IsFeatured",
+                        "Only 6 featured products are allowed.");
+
+                    ViewBag.ProductCategories = _productCategoryService.GetAll()
+                        .Select(c => new SelectListItem
+                        {
+                            Value = c.ID.ToString(),
+                            Text = c.CategoryName
+                        })
+                        .ToList();
+
+                    return View(model);
+                }
             }
 
             var product = model.ToEntity();
@@ -134,7 +158,10 @@ namespace WebApplication1.Controllers
         public IActionResult Edit(ProductViewModel model)
         {
             if (!ModelState.IsValid)
+            {
+                LoadCategories();
                 return View(model);
+            }
 
             var product = _productService.GetById(model.ID);
 
@@ -148,7 +175,32 @@ namespace WebApplication1.Controllers
             if (existing != null)
             {
                 ModelState.AddModelError("ProductName", "Product already exists!");
+                LoadCategories();
                 return View(model);
+            }
+
+            if (model.IsFeatured)
+            {
+                int featuredCount = _productService
+                    .GetAll()
+                    .Count(p => p.IsFeatured && p.ID != model.ID);
+
+                if (featuredCount >= 6)
+                {
+                    ModelState.AddModelError("IsFeatured",
+                        "Only 6 featured products are allowed.");
+
+                    ViewBag.ProductCategories = _productCategoryService.GetAll()
+                        .Select(c => new SelectListItem
+                        {
+                            Value = c.ID.ToString(),
+                            Text = c.CategoryName
+                        })
+                        .ToList();
+
+                    LoadCategories();
+                    return View(model);
+                }
             }
 
             product.UpdateFromModel(model);
@@ -172,5 +224,17 @@ namespace WebApplication1.Controllers
 
             return RedirectToAction("Index");
         }
+
+        private void LoadCategories()
+        {
+            ViewBag.ProductCategories = _productCategoryService.GetAll()
+                .Select(c => new SelectListItem
+                {
+                    Value = c.ID.ToString(),
+                    Text = c.CategoryName
+                })
+                .ToList();
+        }
     }
+
 }

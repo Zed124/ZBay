@@ -9,5 +9,7 @@
 		public DateTime ProductionDate { get; set; }
 		public DateTime ExpirationDate { get; set; }
         public int ProductCategoryId { get; set; }
+        public string? ProductCategoryName { get; set; }
+        public bool IsFeatured { get; set; }
     }
 }
