@@ -1,0 +1,8 @@
+{
+  "solution": {
+    "path": "StoreBackOffice.slnx",
+    "projects": [
+      "StoreFrontUI\\StoreFrontUI.csproj"
+    ]
+  }
+}
