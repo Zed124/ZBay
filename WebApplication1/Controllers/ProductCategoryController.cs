@@ -7,8 +7,7 @@ using WebApplication1.ViewModels;
 
 namespace WebApplication1.Controllers
 {
-    [Authorize]
-    public class ProductCategoryController : Controller
+    public class ProductCategoryController : BaseController
     {
         private readonly IProductCategoryService _productCategoryService;
 

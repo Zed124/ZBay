@@ -8,8 +8,7 @@ using DAL.Services.Interfaces;
 
 namespace WebApplication1.Controllers
 {
-    [Authorize]
-    public class ProductController : Controller
+    public class ProductController : BaseController
     {
         private readonly IProductService _productService;
         private readonly IProductCategoryService _productCategoryService;

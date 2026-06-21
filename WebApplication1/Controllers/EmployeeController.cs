@@ -8,8 +8,7 @@ using DAL.Services.Interfaces;
 
 namespace WebApplication1.Controllers
 {
-    [Authorize]
-    public class EmployeeController : Controller
+    public class EmployeeController : BaseController
     {
         private readonly IEmployeeService _employeeService;
 

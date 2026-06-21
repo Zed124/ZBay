@@ -3,17 +3,20 @@ using WebApplication1.ViewModels;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 
 namespace WebApplication1.Controllers
 {
-        public class AccountController : Controller
+    public class AccountController : BaseController
+    {
+        [AllowAnonymous]
+        [HttpGet]
+        public IActionResult Login()
         {
-            [HttpGet]
-            public IActionResult Login()
-            {
-                return View();
-            }
+            return View();
+        }
 
+        [AllowAnonymous]
         [HttpPost]
         public async Task<IActionResult> Login(LoginViewModel model)
         {
