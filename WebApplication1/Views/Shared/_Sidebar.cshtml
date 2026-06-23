@@ -1,0 +1,94 @@
+﻿@using DAL.Services.Interfaces
+@inject IUserService userService
+@{
+    var cookieUser = User;
+    int.TryParse(cookieUser.Claims.FirstOrDefault(c => c.Type == "UserId")?.Value, out int userId);
+    var user = userService.GetById(userId);
+    var sidebars = user.Roles.FirstOrDefault().Sidebars;
+
+    // var sidebarList = new List<SidebarModel>
+    // {
+    //     new SidebarModel
+    //     {
+    //         Title = "Dashboard",
+    //         Href = "~/Home/Index",
+    //         Icon = "<div class=\"sb-nav-link-icon\"><i class=\"fas fa-tachometer-alt\"></i></div>"
+    //     },
+    //     new SidebarModel
+    //     {
+    //         Title = "Users",
+    //         Href = "~/User/Index",
+    //         Icon = "<div class=\"sb-nav-link-icon\"><i class=\"fas fa-table\"></i></div>"
+    //     },
+    // };
+}
+<div id="layoutSidenav_nav">
+    <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+        <div class="sb-sidenav-menu">
+            <div class="nav">
+                <div class="sb-sidenav-menu-heading">Main</div>
+
+                @foreach (var item in sidebars)
+                {
+                    <a class="nav-link" href="@item.Href">
+                        @Html.Raw(item.Icon)
+                        @item.Title   
+                    </a>
+                }
+
+                @* <a class="nav-link" href="~/Home/Index">
+                    <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+                    Dashboard
+                </a>
+                <div class="sb-sidenav-menu-heading">Tables</div>
+                <a class="nav-link" href="~/User/Index">
+                    <div class="sb-nav-link-icon"><i class="fas fa-table"></i></div>
+                    Users
+                </a>
+                <a class="nav-link" href="~/Product/Index">
+                    <div class="sb-nav-link-icon"><i class="fas fa-table"></i></div>
+                    Products
+                </a>
+                <a class="nav-link" href="~/Employee/Index">
+                    <div class="sb-nav-link-icon"><i class="fas fa-table"></i></div>
+                    Employees
+                </a>
+                <a class="nav-link" href="~/ProductCategory/Index">
+                    <div class="sb-nav-link-icon"><i class="fas fa-table"></i></div>
+                    Categories
+                </a> *@
+            </div>
+        </div>
+        <div class="sb-sidenav-footer">
+            <div class="small">Logged in as:</div>
+            @User.Identity.Name
+        </div>
+    </nav>
+</div>
+
+@* <div class="collapse" id="collapsePages" aria-labelledby="headingTwo" data-bs-parent="#sidenavAccordion">
+    <nav class="sb-sidenav-menu-nested nav accordion" id="sidenavAccordionPages">
+        <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#pagesCollapseAuth" aria-expanded="false" aria-controls="pagesCollapseAuth">
+            Authentication
+            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+        </a>
+        <div class="collapse" id="pagesCollapseAuth" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordionPages">
+            <nav class="sb-sidenav-menu-nested nav">
+                <a class="nav-link" href="login.html">Login</a>
+                <a class="nav-link" href="register.html">Register</a>
+                <a class="nav-link" href="password.html">Forgot Password</a>
+            </nav>
+        </div>
+        <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#pagesCollapseError" aria-expanded="false" aria-controls="pagesCollapseError">
+            Error
+            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+        </a>
+        <div class="collapse" id="pagesCollapseError" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordionPages">
+            <nav class="sb-sidenav-menu-nested nav">
+                <a class="nav-link" href="401.html">401 Page</a>
+                <a class="nav-link" href="404.html">404 Page</a>
+                <a class="nav-link" href="500.html">500 Page</a>
+            </nav>
+        </div>
+    </nav>
+</div> *@

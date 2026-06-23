@@ -24,3 +24,17 @@ window.addEventListener('DOMContentLoaded', event => {
     }
 
 });
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const toastEl = document.getElementById("liveToast");
+
+    if (toastEl) {
+        const toast = new bootstrap.Toast(toastEl, {
+            delay: 3000
+        });
+
+        toast.show();
+    }
+
+});

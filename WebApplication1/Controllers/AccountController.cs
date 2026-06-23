@@ -4,11 +4,21 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
+using AspNetCoreGeneratedDocument;
+using DAL.Services.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
 namespace WebApplication1.Controllers
 {
     public class AccountController : BaseController
     {
+        private readonly IUserService _userService;
+
+        public AccountController(IUserService userService)
+        {
+            _userService = userService;
+        }
+
         [AllowAnonymous]
         [HttpGet]
         public IActionResult Login()
@@ -24,33 +34,34 @@ namespace WebApplication1.Controllers
             {
                 return View(model);
             }
-
-            if (model.Username == "admin"
-                && model.Password == "123")
-            {
-                var claims = new List<Claim>
-        {
-            new Claim(ClaimTypes.Name, model.Username)
-        };
-
-                var identity = new ClaimsIdentity(
-                    claims,
-                    CookieAuthenticationDefaults.AuthenticationScheme
-                );
-
-                var principal = new ClaimsPrincipal(identity);
-
-                await HttpContext.SignInAsync(
-                    CookieAuthenticationDefaults.AuthenticationScheme,
-                    principal
-                );
-
-                return RedirectToAction("Index", "Home");
+            var user = _userService.GetAll().FirstOrDefault(a => a.FirstName == model.Username);
+            if (user == null)
+            { 
+                ModelState.AddModelError("", "Invalid username or password");
+                return View(model);
             }
+            // compare user passwords
 
-            ModelState.AddModelError("", "Invalid username or password");
 
-            return View(model);
+            var claims = new List<Claim>
+                {
+                    new Claim(ClaimTypes.Name, user.FirstName),
+                    new Claim("UserId", user.ID.ToString()),
+                };
+
+            var identity = new ClaimsIdentity(
+                claims,
+                CookieAuthenticationDefaults.AuthenticationScheme
+            );
+
+            var principal = new ClaimsPrincipal(identity);
+
+            await HttpContext.SignInAsync(
+                CookieAuthenticationDefaults.AuthenticationScheme,
+                principal
+            );
+
+            return RedirectToAction("Index", "Home");
         }
 
         public async Task<IActionResult> Logout()

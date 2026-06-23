@@ -13,8 +13,7 @@ namespace WebApplication1.Controllers
         private readonly IProductService _productService;
         private readonly IProductCategoryService _productCategoryService;
 
-        public ProductController(IProductService productService
-            , IProductCategoryService productCategoryService)
+        public ProductController(IProductService productService, IProductCategoryService productCategoryService)
         {
             _productService = productService;
             _productCategoryService = productCategoryService;
@@ -63,15 +62,10 @@ namespace WebApplication1.Controllers
                 totalPages = totalPages
             });
         }
+        
         public IActionResult Add()
         {
-            ViewBag.ProductCategories = _productCategoryService.GetAll()
-                .Select(c => new SelectListItem
-                {
-                    Value = c.ID.ToString(),
-                    Text = c.CategoryName
-                })
-                .ToList();
+            LoadCategories();
 
             var model = new ProductViewModel
             {
@@ -83,6 +77,7 @@ namespace WebApplication1.Controllers
         [HttpPost]
         public IActionResult Add(ProductViewModel model)
         {
+            LoadCategories();
             if (!ModelState.IsValid)
             {
                 LoadCategories();
@@ -112,13 +107,7 @@ namespace WebApplication1.Controllers
                     ModelState.AddModelError("IsFeatured",
                         "Only 6 featured products are allowed.");
 
-                    ViewBag.ProductCategories = _productCategoryService.GetAll()
-                        .Select(c => new SelectListItem
-                        {
-                            Value = c.ID.ToString(),
-                            Text = c.CategoryName
-                        })
-                        .ToList();
+                    LoadCategories();
 
                     return View(model);
                 }
@@ -126,6 +115,9 @@ namespace WebApplication1.Controllers
 
             var product = model.ToEntity();
             _productService.Add(product);
+
+            TempData["ToastMessage"] = "Product added successfully!";
+            TempData["ToastType"] = "success";
 
             return RedirectToAction("Index");
         }
@@ -140,13 +132,7 @@ namespace WebApplication1.Controllers
             if (product == null)
                 return NotFound();
 
-            ViewBag.ProductCategories = _productCategoryService.GetAll()
-                .Select(c => new SelectListItem
-                {
-                    Value = c.ID.ToString(),
-                    Text = c.CategoryName
-                })
-                .ToList();
+            LoadCategories();
 
             var model = product.ToModel();
 
@@ -206,6 +192,9 @@ namespace WebApplication1.Controllers
 
             _productService.Update(product);
 
+            TempData["ToastMessage"] = "Product updated successfully!";
+            TempData["ToastType"] = "warning";
+
             return RedirectToAction("Index");
         }
 
@@ -221,6 +210,9 @@ namespace WebApplication1.Controllers
 
             _productService.Delete(product);
 
+            TempData["ToastMessage"] = "Product deleted successfully!";
+            TempData["ToastType"] = "danger";
+
             return RedirectToAction("Index");
         }
 
@@ -235,5 +227,4 @@ namespace WebApplication1.Controllers
                 .ToList();
         }
     }
-
 }

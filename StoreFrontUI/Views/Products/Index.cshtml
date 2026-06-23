@@ -4,48 +4,28 @@
     <h2 class="fw-bold mb-4">
         Products
     </h2>
-    <div class="row">
-        @foreach (var item in Model)
-        {
-            string imageUrl = "";
-            switch (item.ProductCategory.CategoryName)
+    <div id="products-container">
+
+        <div class="row">
+            @for (int i = 0; i < 12; i++)
             {
-                case "Laptops":
-                    imageUrl = "https://images.unsplash.com/photo-1496181133206-80ce9b88a853";
-                    break;
-                case "Smartphones":
-                    imageUrl = "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9";
-                    break;
-                case "Computer Parts":
-                    imageUrl = "https://images.unsplash.com/photo-1591799265444-d66432b91588";
-                    break;
-                default:
-                    imageUrl = "https://placehold.co/600x400";
-                    break;
-            }
-            <div class="col-md-3 mb-4">
-                <div class="card h-100 shadow-sm border-0 product-card">
-                    <img src="@imageUrl" class="card-img-top" style="height:220px; object-fit:cover;" />
-                    <div class="card-body d-flex flex-column">
-                        <h5 class="card-title">
-                            @item.ProductName
-                        </h5>
-                        <p class="text-muted mb-2">
-                            @item.ProductCategory.CategoryName
-                        </p>
-                        <p class="mb-1">
-                            Type: @item.ProductType
-                        </p>
-                        <p class="mb-1">
-                            Quantity: @item.Quantity
-                        </p>
-                        <a asp-controller="Products" asp-action="Details" asp-route-id="@item.ID" class="btn btn-primary mt-auto">
-                            View Product
-                        </a>
+                <div class="col-md-3 mb-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="placeholder-glow">
+                            <div class="placeholder w-100"
+                                 style="height:220px;">
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <span class="placeholder col-8"></span>
+                            <span class="placeholder col-6"></span>
+                            <span class="placeholder col-7"></span>
+                            <span class="placeholder col-5"></span>
+                        </div>
                     </div>
                 </div>
-            </div>
-        }
+            }
+        </div>
     </div>
             @{
                 int currentPage = ViewBag.CurrentPage;
@@ -54,46 +34,10 @@
                 int startPage = Math.Max(1, currentPage - 2);
                 int endPage = Math.Min(totalPages, currentPage + 2);
             }
-            <nav class="mt-4">
-                <ul class="pagination justify-content-center">
-                    <!-- First Page -->
-                    <li class="page-item @(currentPage == 1 ? "active" : "")">
-                        <a class="page-link" asp-action="Index" asp-route-page="1">
-                            1
-                        </a>
-                    </li>
-                    @if (startPage > 2)
-                    {
-                        <li class="page-item disabled">
-                            <span class="page-link">...</span>
-                        </li>
-                    }
 
-                    @for (int i = startPage; i <= endPage; i++)
-                    {
-                        if (i != 1 && i != totalPages)
-                        {
-                            <li class="page-item @(currentPage == i ? "active" : "")">
-                                <a class="page-link" asp-action="Index" asp-route-page="@i">
-                                    @i
-                                </a>
-                            </li>
-                        }
-                    }
-                    @if (endPage < totalPages - 1)
-                    {
-                        <li class="page-item disabled">
-                            <span class="page-link">...</span>
-                        </li>
-                    }
-                    @if (totalPages > 1)
-                    {
-                        <li class="page-item @(currentPage == totalPages ? "active" : "")">
-                            <a class="page-link" asp-action="Index" asp-route-page="@totalPages">
-                                @totalPages
-                            </a>
-                        </li>
-                    }
-                </ul>
-            </nav>
+            <div id="pagination-container"></div>
 </div>
+
+@section scripts{
+    <script src="~/js/products.js"></script>
+}

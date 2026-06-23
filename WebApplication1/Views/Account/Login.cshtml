@@ -35,6 +35,7 @@ Layout = null;
         </div>
 
         <form method="post" class="login-form">
+            @Html.ValidationSummary()
 
             <div class="form-group relative">
                 <input asp-for="Username"

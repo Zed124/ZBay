@@ -34,6 +34,39 @@ namespace WebApplication2.Controllers
             return View(pagedProducts);
         }
 
+        [HttpGet]
+        public IActionResult GetProducts(int page = 1)
+        {
+            int pageSize = 12;
+
+            var products = _productService.GetAll();
+
+            int totalProducts = products.Count();
+
+            var pagedProducts = products
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .Select(p => new
+                {
+                    p.ID,
+                    p.ProductName,
+                    p.ProductType,
+                    p.Quantity,
+                    CategoryName = p.ProductCategory.CategoryName
+                })
+                .ToList();
+
+            int totalPages =
+                (int)Math.Ceiling(totalProducts / (double)pageSize);
+
+            return Json(new
+            {
+                products = pagedProducts,
+                currentPage = page,
+                totalPages
+            });
+        }
+
         public IActionResult Details(int id)
         {
             var product = _productService.GetAll()

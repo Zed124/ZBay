@@ -15,14 +15,24 @@ namespace WebApplication2.Controllers
         }
         public IActionResult Index()
         {
-            var featuredProducts = _productService.GetAll()
+            return View();
+        }
+        [HttpGet]
+        public IActionResult GetFeaturedProducts()
+        {
+            var products = _productService.GetAll()
                 .Where(p => p.IsFeatured)
                 .Take(6)
+                .Select(p => new
+                {
+                    p.ID,
+                    p.ProductName,
+                    CategoryName = p.ProductCategory.CategoryName
+                })
                 .ToList();
 
-            return View(featuredProducts);
+            return Json(products);
         }
-
         public IActionResult Privacy()
         {
             return View();
