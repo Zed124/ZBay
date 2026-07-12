@@ -1,6 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using DAL.Entities;
 using DAL.Services;
 using DAL.Services.Interfaces;
+using Microsoft.AspNetCore.Mvc;
 
 namespace WebApplication2.Controllers
 {
@@ -13,11 +14,13 @@ namespace WebApplication2.Controllers
             _productService = productService;
         }
 
-        public IActionResult Index(int page = 1)
+        public IActionResult Index(int page = 1, int? categoryId = null, string? search = null)
         {
             int pageSize = 12;
 
-            var products = _productService.GetAll();
+            var products = categoryId.HasValue
+            ? _productService.GetByCategory(categoryId.Value)
+            : _productService.GetAll();
 
             int totalProducts = products.Count();
 
@@ -35,11 +38,25 @@ namespace WebApplication2.Controllers
         }
 
         [HttpGet]
-        public IActionResult GetProducts(int page = 1)
+        public IActionResult GetProducts(int page = 1, int? categoryId = null, string? search = null)
         {
+            Console.WriteLine($"CategoryId = {categoryId}");
             int pageSize = 12;
 
-            var products = _productService.GetAll();
+            IEnumerable<Product> products;
+
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                products = _productService.Search(search);
+            }
+            else if (categoryId.HasValue)
+            {
+                products = _productService.GetByCategory(categoryId.Value);
+            }
+            else
+            {
+                products = _productService.GetAll();
+            }
 
             int totalProducts = products.Count();
 
@@ -52,7 +69,9 @@ namespace WebApplication2.Controllers
                     p.ProductName,
                     p.ProductType,
                     p.Quantity,
-                    CategoryName = p.ProductCategory.CategoryName
+                    CategoryName = p.ProductCategory.CategoryName,
+                    ImagePath = p.ImagePath,
+                    Price = p.Price,
                 })
                 .ToList();
 

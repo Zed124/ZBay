@@ -12,11 +12,13 @@ namespace WebApplication1.Controllers
     {
         private readonly IProductService _productService;
         private readonly IProductCategoryService _productCategoryService;
+        private readonly IWebHostEnvironment _webHostEnvironment;
 
-        public ProductController(IProductService productService, IProductCategoryService productCategoryService)
+        public ProductController(IProductService productService, IProductCategoryService productCategoryService, IWebHostEnvironment webHostEnvironment)
         {
             _productService = productService;
             _productCategoryService = productCategoryService;
+            _webHostEnvironment = webHostEnvironment;
         }
 
         public IActionResult Index()
@@ -113,6 +115,53 @@ namespace WebApplication1.Controllers
                 }
             }
 
+            if (model.ImageFile != null && model.ImageFile.Length > 0)
+            {
+                // Validate file extension
+                var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".webp" };
+                var extension = Path.GetExtension(model.ImageFile.FileName).ToLower();
+
+                if (!allowedExtensions.Contains(extension))
+                {
+                    ModelState.AddModelError("ImageFile",
+                        "Only JPG, JPEG, PNG and WEBP images are allowed.");
+
+                    LoadCategories();
+                    return View(model);
+                }
+
+                // Validate file size (5 MB)
+                if (model.ImageFile.Length > 5 * 1024 * 1024)
+                {
+                    ModelState.AddModelError("ImageFile",
+                        "Image size cannot exceed 5 MB.");
+
+                    LoadCategories();
+                    return View(model);
+                }
+
+                string uploadsFolder = Path.Combine(
+                    Directory.GetParent(_webHostEnvironment.ContentRootPath)!.FullName,
+                    "SharedImages",
+                    "products");
+
+                if (!Directory.Exists(uploadsFolder))
+                {
+                    Directory.CreateDirectory(uploadsFolder);
+                }
+
+                string fileName = Guid.NewGuid() + extension;
+
+                string filePath = Path.Combine(uploadsFolder, fileName);
+
+                using (var stream = new FileStream(filePath, FileMode.Create))
+                {
+                    model.ImageFile.CopyTo(stream);
+                }
+
+                model.ImagePath = "/images/products/" + fileName;
+            }
+
             var product = model.ToEntity();
             _productService.Add(product);
 
@@ -188,6 +237,67 @@ namespace WebApplication1.Controllers
                 }
             }
 
+            if (model.ImageFile != null && model.ImageFile.Length > 0)
+            {
+                // Validate file extension
+                var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".webp" };
+                var extension = Path.GetExtension(model.ImageFile.FileName).ToLower();
+
+                if (!allowedExtensions.Contains(extension))
+                {
+                    ModelState.AddModelError("ImageFile",
+                        "Only JPG, JPEG, PNG and WEBP images are allowed.");
+
+                    LoadCategories();
+                    return View(model);
+                }
+
+                // Validate file size
+                if (model.ImageFile.Length > 5 * 1024 * 1024)
+                {
+                    ModelState.AddModelError("ImageFile",
+                        "Image size cannot exceed 5 MB.");
+
+                    LoadCategories();
+                    return View(model);
+                }
+
+                string uploadsFolder = Path.Combine(
+                    Directory.GetParent(_webHostEnvironment.ContentRootPath)!.FullName,
+                    "SharedImages",
+                    "products");
+
+                // Delete the old image if there is one
+                if (!string.IsNullOrEmpty(product.ImagePath))
+                {
+                    string oldImage = Path.Combine(
+                        Directory.GetParent(_webHostEnvironment.ContentRootPath)!.FullName,
+                        "SharedImages",
+                        product.ImagePath.TrimStart('/').Replace("/", Path.DirectorySeparatorChar.ToString()));
+
+                    if (System.IO.File.Exists(oldImage))
+                    {
+                        System.IO.File.Delete(oldImage);
+                    }
+                }
+
+                // Save the new image
+                string fileName = Guid.NewGuid() + extension;
+                string filePath = Path.Combine(uploadsFolder, fileName);
+
+                using (var stream = new FileStream(filePath, FileMode.Create))
+                {
+                    model.ImageFile.CopyTo(stream);
+                }
+
+                model.ImagePath = "/images/products/" + fileName;
+            }
+            else
+            {
+                // No new image selected, keep the existing one
+                model.ImagePath = product.ImagePath;
+            }
+
             product.UpdateFromModel(model);
 
             _productService.Update(product);
@@ -214,6 +324,37 @@ namespace WebApplication1.Controllers
             TempData["ToastType"] = "danger";
 
             return RedirectToAction("Index");
+        }
+
+        [HttpGet]
+        public IActionResult DeleteImage(int id)
+        {
+            var product = _productService.GetById(id);
+
+            if (product == null)
+                return NotFound();
+
+            if (!string.IsNullOrEmpty(product.ImagePath))
+            {
+                string imagePath = Path.Combine(
+                    Directory.GetParent(_webHostEnvironment.ContentRootPath)!.FullName,
+                    "SharedImages",
+                    product.ImagePath.TrimStart('/').Replace("/", Path.DirectorySeparatorChar.ToString()));
+
+                if (System.IO.File.Exists(imagePath))
+                {
+                    System.IO.File.Delete(imagePath);
+                }
+
+                product.ImagePath = null;
+
+                _productService.Update(product);
+            }
+
+            TempData["ToastMessage"] = "Product image removed successfully!";
+            TempData["ToastType"] = "warning";
+
+            return RedirectToAction("Edit", new { id });
         }
 
         private void LoadCategories()

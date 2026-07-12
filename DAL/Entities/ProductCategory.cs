@@ -6,5 +6,6 @@ namespace DAL.Entities
     {
         public int ID { get; set; }
         public string CategoryName { get; set; }
+        public string? ImagePath { get; set; }
     }
 }

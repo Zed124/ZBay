@@ -8,10 +8,12 @@ namespace WebApplication2.Controllers
     public class HomeController : Controller
     {
         private readonly IProductService _productService;
+        private readonly IProductCategoryService _productCategoryService;
 
-        public HomeController(IProductService productService)
+        public HomeController(IProductService productService, IProductCategoryService productCategoryService)
         {
             _productService = productService;
+            _productCategoryService = productCategoryService;
         }
         public IActionResult Index()
         {
@@ -27,11 +29,27 @@ namespace WebApplication2.Controllers
                 {
                     p.ID,
                     p.ProductName,
-                    CategoryName = p.ProductCategory.CategoryName
+                    CategoryName = p.ProductCategory.CategoryName,
+                    ImagePath = p.ImagePath
                 })
                 .ToList();
 
             return Json(products);
+        }
+        
+        [HttpGet]
+        public IActionResult GetCategories()
+        {
+            var categories = _productCategoryService.GetAll()
+                .Select(c => new
+                {
+                    c.ID,
+                    c.CategoryName,
+                    c.ImagePath
+                })
+                .ToList();
+
+            return Json(categories);
         }
         public IActionResult Privacy()
         {

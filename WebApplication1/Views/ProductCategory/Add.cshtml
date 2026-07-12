@@ -1,22 +1,41 @@
 ﻿@model WebApplication1.ViewModels.ProductCategoryViewModel
+
 <h2 class="mt-3">Add Product Category</h2>
 <hr />
-<form method="post" action="/ProductCategory/Add">
-    @*     @Html.ValidationSummary() *@
+
+<form method="post" action="/ProductCategory/Add" enctype="multipart/form-data">
+
     <div class="row">
+
         <div class="mb-3 col-xl-3">
             <label class="form-label">Category Name</label>
             <input value="@Model.CategoryName" type="text" name="CategoryName" class="form-control" />
-            <span asp-validation-for="CategoryName"></span>
+            <span asp-validation-for="CategoryName"
+                  class="text-danger"></span>
         </div>
+
+        <div class="mb-3">
+            <label asp-for="ImageFile" class="form-label"></label>
+            <input asp-for="ImageFile" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+            <span asp-validation-for="ImageFile" class="text-danger"></span>
+        </div>
+
     </div>
+
     <hr />
-    <button type="submit" class="btn btn-success">Save</button>
-    <a href="/ProductCategory/Index" class="btn btn-secondary">Cancel</a>
+
+    <button type="submit" class="btn btn-success">
+        Save
+    </button>
+
+    <a href="/ProductCategory/Index" class="btn btn-secondary">
+        Cancel
+    </a>
+
 </form>
 
-@section scripts{
-<script>
-    __setActivePage('/ProductCategory/Index');
-</script>
+@section scripts {
+    <script>
+        __setActivePage('/ProductCategory/Index');
+    </script>
 }

@@ -1,28 +1,5 @@
 ﻿@model DAL.Entities.Product
 
-@{
-    string imageUrl = "";
-
-    switch (Model.ProductCategory.CategoryName)
-    {
-        case "Laptops":
-            imageUrl = "https://images.unsplash.com/photo-1496181133206-80ce9b88a853";
-            break;
-
-        case "Smartphones":
-            imageUrl = "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9";
-            break;
-
-        case "Computer Parts":
-            imageUrl = "https://images.unsplash.com/photo-1591799265444-d66432b91588";
-            break;
-
-        default:
-            imageUrl = "https://placehold.co/600x400";
-            break;
-    }
-}
-
 <div class="container mt-5">
     <a asp-controller="Products" asp-action="Index" class="btn btn-outline-secondary mb-4">
         ← Back to Products
@@ -31,7 +8,18 @@
     <div class="row">
         <!-- Image -->
         <div class="col-md-6">
-            <img src="@imageUrl" class="img-fluid rounded shadow-sm"/>
+            @if (!string.IsNullOrEmpty(Model.ImagePath))
+            {
+                <img src="@Model.ImagePath"
+                     class="img-fluid rounded shadow-sm"
+                     style="max-height:500px; width:100%; object-fit:contain; background:#fff; padding:15px;" />
+            }
+            else
+            {
+                <img src="https://placehold.co/600x400"
+                     class="img-fluid rounded shadow-sm"
+                     style="max-height:500px; width:100%; object-fit:contain; background:#fff; padding:15px;" />
+            }
         </div>
         <!-- Product Info -->
         <div class="col-md-6">
@@ -41,6 +29,9 @@
             <h4 class="text-primary mb-4">
                 @Model.ProductCategory.CategoryName
             </h4>
+            <h3 class="text-success fw-bold mb-3">
+                @Model.Price.ToString("0.00") JOD
+            </h3>
             <p class="mb-2">
                 <strong>Type:</strong>
                 @Model.ProductType
@@ -49,9 +40,14 @@
                 <strong>Quantity:</strong>
                 @Model.Quantity
             </p>
-            <button class="btn btn-primary btn-lg px-4">
+            <button id="addToCartButton" class="btn btn-primary btn-lg px-4" data-product-id="@Model.ID">
                 Add To Cart
             </button>
         </div>
     </div>
 </div>
+
+@section scripts
+{
+    <script src="~/js/product-details.js"></script>
+}

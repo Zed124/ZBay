@@ -32,15 +32,9 @@
                 <div class="collapse navbar-collapse" id="mainNavbar">
 
                     <!-- Search Bar -->
-                    <form class="d-flex mx-auto w-50">
-
-                        <input class="form-control me-2 rounded-pill"
-                               type="search"
-                               placeholder="Search for anything..." />
-
-                        <button class="btn btn-primary rounded-pill px-4"
-                                type="submit">
-
+                    <form asp-controller="Products" asp-action="Index" method="get" class="d-flex mx-auto w-50">
+                        <input name="search" class="form-control me-2 rounded-pill" type="search" placeholder="Search for anything..." />
+                        <button class="btn btn-primary rounded-pill px-4" type="submit">
                             Search
                         </button>
 
@@ -56,7 +50,7 @@
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="#">
+                            <a class="nav-link" asp-controller="Categories" asp-action="Index">
                                 Categories
                             </a>
                         </li>
@@ -67,14 +61,76 @@
                             </a>
                         </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link fw-semibold text-primary" href="#">
-                                Login
-                            </a>
-                        </li>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <!-- Cart -->
+                            <li class="nav-item position-relative">
+                                <a href="#" id="cartButton" class="nav-link position-relative">
+                                    🛒 Cart
+                                    <span id="cartBadge"
+                                          class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none">
+                                    </span>
+
+                                </a>
+                            </li>
+
+                            <!-- User Dropdown -->
+                            <li class="nav-item dropdown">
+
+                                <a class="nav-link dropdown-toggle"
+                                   href="#"
+                                   id="userDropdown"
+                                   role="button"
+                                   data-bs-toggle="dropdown"
+                                   aria-expanded="false">
+                                    👤 @User.Identity.Name
+                                </a>
+
+                                <ul class="dropdown-menu dropdown-menu-end">
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                           asp-controller="Orders"
+                                           asp-action="Index">
+                                            📦 My Orders
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <hr class="dropdown-divider" />
+                                    </li>
+
+                                    <li>
+                                        <form asp-controller="Account"
+                                              asp-action="Logout"
+                                              method="post">
+
+                                            <button type="submit"
+                                                    class="dropdown-item">
+
+                                                🚪 Logout
+
+                                            </button>
+
+                                        </form>
+                                    </li>
+
+                                </ul>
+
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link fw-semibold text-primary"
+                                   asp-controller="Account"
+                                   asp-action="Login">
+                                    Login
+                                </a>
+                            </li>
+                        }
 
                     </ul>
-
                 </div>
 
             </div>
@@ -91,9 +147,24 @@
             &copy; 2026 - ZBay - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>
     </footer>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="cartToast" class="toast text-bg-success border-0" role="alert">
+            <div class="d-flex">
+                <div class="toast-body">
+                    ✓ Product added to cart!
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast">
+                </button>
+            </div>
+        </div>
+    </div>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/minicart.js"></script>
+    <partial name="_MiniCart" />
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

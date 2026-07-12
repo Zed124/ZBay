@@ -10,10 +10,14 @@ namespace WebApplication1.Controllers
     public class ProductCategoryController : BaseController
     {
         private readonly IProductCategoryService _productCategoryService;
+        private readonly IWebHostEnvironment _webHostEnvironment;
 
-        public ProductCategoryController(IProductCategoryService productCategoryService)
+        public ProductCategoryController(
+            IProductCategoryService productCategoryService,
+            IWebHostEnvironment webHostEnvironment)
         {
             _productCategoryService = productCategoryService;
+            _webHostEnvironment = webHostEnvironment;
         }
 
         public IActionResult Index()
@@ -63,6 +67,7 @@ namespace WebApplication1.Controllers
         
         public IActionResult Add()
         {
+
             var model = new ProductCategoryViewModel
             {
                 CategoryName = "Category"
@@ -86,7 +91,51 @@ namespace WebApplication1.Controllers
                 return View(model);
             }
 
+            if (model.ImageFile != null && model.ImageFile.Length > 0)
+            {
+                var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".webp" };
+                var extension = Path.GetExtension(model.ImageFile.FileName).ToLower();
+
+                if (!allowedExtensions.Contains(extension))
+                {
+                    ModelState.AddModelError("ImageFile",
+                        "Only JPG, JPEG, PNG and WEBP images are allowed.");
+
+                    return View(model);
+                }
+
+                if (model.ImageFile.Length > 5 * 1024 * 1024)
+                {
+                    ModelState.AddModelError("ImageFile",
+                        "Image size cannot exceed 5 MB.");
+
+                    return View(model);
+                }
+
+                string uploadsFolder = Path.Combine(
+                    Directory.GetParent(_webHostEnvironment.ContentRootPath)!.FullName,
+                    "SharedImages",
+                    "categories");
+
+                if (!Directory.Exists(uploadsFolder))
+                {
+                    Directory.CreateDirectory(uploadsFolder);
+                }
+
+                string fileName = Guid.NewGuid() + extension;
+
+                string filePath = Path.Combine(uploadsFolder, fileName);
+
+                using (var stream = new FileStream(filePath, FileMode.Create))
+                {
+                    model.ImageFile.CopyTo(stream);
+                }
+
+                model.ImagePath = "/images/categories/" + fileName;
+            }
+
             var category = model.ToEntity();
+            _productCategoryService.Add(category);
 
             return RedirectToAction("Index");
         }
@@ -123,8 +172,74 @@ namespace WebApplication1.Controllers
 
             if (existing != null)
             {
-                ModelState.AddModelError("ProductName", "Product already exists!");
+                ModelState.AddModelError("CategoryName", "Category already exists!");
                 return View(model);
+            }
+
+            if (model.ImageFile != null && model.ImageFile.Length > 0)
+            {
+                // Validate file extension
+                var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".webp" };
+                var extension = Path.GetExtension(model.ImageFile.FileName).ToLower();
+
+                if (!allowedExtensions.Contains(extension))
+                {
+                    ModelState.AddModelError("ImageFile",
+                        "Only JPG, JPEG, PNG and WEBP images are allowed.");
+
+                    return View(model);
+                }
+
+                // Validate file size
+                if (model.ImageFile.Length > 5 * 1024 * 1024)
+                {
+                    ModelState.AddModelError("ImageFile",
+                        "Image size cannot exceed 5 MB.");
+
+                    return View(model);
+                }
+
+                string uploadsFolder = Path.Combine(
+                    Directory.GetParent(_webHostEnvironment.ContentRootPath)!.FullName,
+                    "SharedImages",
+                    "categories");
+
+                if (!Directory.Exists(uploadsFolder))
+                {
+                    Directory.CreateDirectory(uploadsFolder);
+                }
+
+                // Delete old image
+                if (!string.IsNullOrEmpty(category.ImagePath))
+                {
+                    string oldImage = Path.Combine(
+                        Directory.GetParent(_webHostEnvironment.ContentRootPath)!.FullName,
+                        "SharedImages",
+                        category.ImagePath.TrimStart('/')
+                            .Replace("/", Path.DirectorySeparatorChar.ToString()));
+
+                    if (System.IO.File.Exists(oldImage))
+                    {
+                        System.IO.File.Delete(oldImage);
+                    }
+                }
+
+                // Save new image
+                string fileName = Guid.NewGuid() + extension;
+
+                string filePath = Path.Combine(uploadsFolder, fileName);
+
+                using (var stream = new FileStream(filePath, FileMode.Create))
+                {
+                    model.ImageFile.CopyTo(stream);
+                }
+
+                model.ImagePath = "/images/categories/" + fileName;
+            }
+            else
+            {
+                // Keep existing image
+                model.ImagePath = category.ImagePath;
             }
 
             category.UpdateFromModel(model);
@@ -133,23 +248,62 @@ namespace WebApplication1.Controllers
 
             return RedirectToAction("Index");
         }
-
         public IActionResult Delete(int? id)
         {
             if (!id.HasValue)
-            {
                 return BadRequest();
-            }
 
             var category = _productCategoryService.GetById(id.Value);
 
             if (category == null)
-            {
                 return NotFound();
+
+            if (!string.IsNullOrEmpty(category.ImagePath))
+            {
+                string imagePath = Path.Combine(
+                    Directory.GetParent(_webHostEnvironment.ContentRootPath)!.FullName,
+                    "SharedImages",
+                    category.ImagePath.TrimStart('/')
+                        .Replace("/", Path.DirectorySeparatorChar.ToString()));
+
+                if (System.IO.File.Exists(imagePath))
+                {
+                    System.IO.File.Delete(imagePath);
+                }
             }
-                _productCategoryService.Delete(category);
+
+            _productCategoryService.Delete(category);
 
             return RedirectToAction("Index");
+        }
+        
+        [HttpGet]
+        public IActionResult DeleteImage(int id)
+        {
+            var category = _productCategoryService.GetById(id);
+
+            if (category == null)
+                return NotFound();
+
+            if (!string.IsNullOrEmpty(category.ImagePath))
+            {
+                string imagePath = Path.Combine(
+                    Directory.GetParent(_webHostEnvironment.ContentRootPath)!.FullName,
+                    "SharedImages",
+                    category.ImagePath.TrimStart('/')
+                        .Replace("/", Path.DirectorySeparatorChar.ToString()));
+
+                if (System.IO.File.Exists(imagePath))
+                {
+                    System.IO.File.Delete(imagePath);
+                }
+
+                category.ImagePath = null;
+
+                _productCategoryService.Update(category);
+            }
+
+            return RedirectToAction("Edit", new { id });
         }
     }
 }

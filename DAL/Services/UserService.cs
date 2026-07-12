@@ -20,7 +20,7 @@ public class UserService : BaseService, IUserService
 
     public User GetById(int? id)
     {
-        return _table.FirstOrDefault(u => u.ID == id);
+        return _table.Include(u => u.Roles).ThenInclude(r => r.Sidebars).FirstOrDefault(u => u.ID == id);
     }
 
     public void Add(User entity)

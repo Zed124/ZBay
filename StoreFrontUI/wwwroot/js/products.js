@@ -5,10 +5,16 @@
 
 async function loadProducts(page) {
 
+    const params = new URLSearchParams(window.location.search);
+
+    const categoryId = params.get("categoryId");
+    const search = params.get("search");
+
     try {
 
-        const response =
-            await fetch(`/Products/GetProducts?page=${page}`);
+        const response = await fetch(
+            `/Products/GetProducts?page=${page}&categoryId=${categoryId ?? ""}&search=${encodeURIComponent(search ?? "")}`
+        );
 
         const data =
             await response.json();
@@ -38,34 +44,11 @@ function renderProducts(products) {
 
     products.forEach(product => {
 
-        let imageUrl = "";
-
-        switch (product.categoryName) {
-
-            case "Laptops":
-                imageUrl = "https://images.unsplash.com/photo-1496181133206-80ce9b88a853";
-                break;
-
-            case "Smartphones":
-                imageUrl = "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9";
-                break;
-
-            case "Computer Parts":
-                imageUrl = "https://images.unsplash.com/photo-1591799265444-d66432b91588";
-                break;
-
-            default:
-                imageUrl = "https://placehold.co/600x400";
-                break;
-        }
-
         html += `
             <div class="col-md-3 mb-4">
                 <div class="card h-100 shadow-sm border-0 product-card">
 
-                    <img src="${imageUrl}"
-                         class="card-img-top"
-                         style="height:220px; object-fit:cover;" />
+                    <img src="${product.imagePath || 'https://placehold.co/600x400'}" class="card-img-top" style="height:220px; object-fit:contain; background:#fff; padding:10px;" />
 
                     <div class="card-body d-flex flex-column">
 
@@ -75,6 +58,10 @@ function renderProducts(products) {
 
                         <p class="text-muted mb-2">
                             ${product.categoryName}
+                        </p>
+                        
+                        <p class="fw-bold text-success mb-2">
+                            ${product.price.toFixed(2)} JOD
                         </p>
 
                         <p class="mb-1">

@@ -2,6 +2,7 @@
   "solution": {
     "path": "StoreBackOffice.slnx",
     "projects": [
+      "DAL\\DAL.csproj",
       "StoreFrontUI\\StoreFrontUI.csproj"
     ]
   }

@@ -1,4 +1,5 @@
 ﻿using DAL.Entities;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using WebApplication1.ViewModels;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
@@ -65,7 +66,9 @@ namespace WebApplication1
                 ExpirationDate = source.ExpirationDate,
                 ProductCategoryId = source.ProductCategoryId,
                 IsFeatured = source.IsFeatured,
-                ProductCategoryName = source.ProductCategory.CategoryName
+                ProductCategoryName = source.ProductCategory.CategoryName,
+                ImagePath = source.ImagePath,
+                Price = source.Price
             };
 
             return target;
@@ -82,7 +85,9 @@ namespace WebApplication1
                 ProductionDate = source.ProductionDate,
                 ExpirationDate = source.ExpirationDate,
                 ProductCategoryId = source.ProductCategoryId,
-                IsFeatured = source.IsFeatured
+                IsFeatured = source.IsFeatured,
+                ImagePath = source.ImagePath,
+                Price = source.Price
             };
 
             return target;
@@ -96,6 +101,8 @@ namespace WebApplication1
             source.ExpirationDate = target.ExpirationDate;
             source.ProductCategoryId = target.ProductCategoryId;
             source.IsFeatured = target.IsFeatured;
+            source.ImagePath = target.ImagePath;
+            source.Price = target.Price;
         }
 
         #endregion
@@ -127,7 +134,8 @@ namespace WebApplication1
             var target = new ProductCategoryViewModel
             {
                 ID = source.ID,
-                CategoryName = source.CategoryName
+                CategoryName = source.CategoryName,
+                ImagePath = source.ImagePath
             };
             return target;
         }
@@ -137,7 +145,8 @@ namespace WebApplication1
             var target = new ProductCategory
             {
                 ID = source.ID,
-                CategoryName = source.CategoryName
+                CategoryName = source.CategoryName,
+                ImagePath = source.ImagePath
             };
             return target;
         }
@@ -145,6 +154,7 @@ namespace WebApplication1
         public static void UpdateFromModel(this ProductCategory product, ProductCategoryViewModel model)
         {
             product.CategoryName = model.CategoryName;
+            product.ImagePath = model.ImagePath;
         }
 
         #endregion

@@ -22,9 +22,28 @@ public class ProductService : BaseService, IProductService
 
     public Product GetById(int? id)
     {
-        return _table.FirstOrDefault(p => p.ID == id);
+        return _table.Include(x => x.ProductCategory).FirstOrDefault(p => p.ID == id);
     }
 
+    public IEnumerable<Product> GetByCategory(int categoryId)
+    {
+        return _context.Products
+            .Include(x => x.ProductCategory)
+            .Where(x => x.ProductCategoryId == categoryId)
+            .ToList();
+    }
+
+    public IEnumerable<Product> Search(string search)
+    {
+        return _context.Products
+            .Include(x => x.ProductCategory)
+            .Where(x =>
+                x.ProductName.Contains(search) ||
+                x.ProductType.Contains(search) ||
+                x.ProductCategory.CategoryName.Contains(search))
+            .ToList();
+    }
+    
     public void Add(Product entity)
     {
         _table.Add(entity);

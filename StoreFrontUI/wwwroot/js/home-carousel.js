@@ -10,8 +10,6 @@ async function loadFeaturedProducts() {
         const products =
             await response.json();
 
-        await new Promise(resolve => setTimeout(resolve, 2000));
-
         renderCarousel(products);
 
     }
@@ -36,33 +34,12 @@ function renderCarousel(products) {
 
         group.forEach(product => {
 
-            let imageUrl = "";
-
-            switch (product.categoryName) {
-
-                case "Laptops":
-                    imageUrl = "https://images.unsplash.com/photo-1496181133206-80ce9b88a853";
-                    break;
-
-                case "Smartphones":
-                    imageUrl = "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9";
-                    break;
-
-                case "Computer Parts":
-                    imageUrl = "https://images.unsplash.com/photo-1591799265444-d66432b91588";
-                    break;
-
-                default:
-                    imageUrl = "https://placehold.co/600x400";
-                    break;
-            }
-
             cards += `
                 <div class="col-md-4">
                     <div class="card border-0 shadow-sm product-card">
-                        <img src="${imageUrl}"
+                        <img src="${product.imagePath || 'https://placehold.co/600x400'}"
                              class="card-img-top"
-                             style="height:220px; object-fit:cover;">
+                             style="height:220px; object-fit:contain;">
 
                         <div class="card-body">
                             <h5 class="fw-bold">

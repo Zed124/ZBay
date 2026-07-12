@@ -34,14 +34,13 @@ namespace WebApplication1.Controllers
             {
                 return View(model);
             }
-            var user = _userService.GetAll().FirstOrDefault(a => a.FirstName == model.Username);
+            var user = _userService.GetAll().FirstOrDefault(a => a.Email == model.Username);
             if (user == null)
-            { 
+            {
                 ModelState.AddModelError("", "Invalid username or password");
                 return View(model);
             }
             // compare user passwords
-
 
             var claims = new List<Claim>
                 {
@@ -63,7 +62,6 @@ namespace WebApplication1.Controllers
 
             return RedirectToAction("Index", "Home");
         }
-
         public async Task<IActionResult> Logout()
         {
             await HttpContext.SignOutAsync(

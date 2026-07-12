@@ -1,19 +1,41 @@
 ﻿@model WebApplication1.ViewModels.ProductCategoryViewModel
-<h2>Edit Product Category</h2>
-<form action="/ProductCategory/Edit" method="post">
 
+<h2>Edit Product Category</h2>
+
+<form action="/ProductCategory/Edit" method="post" enctype="multipart/form-data">
     <input type="hidden" name="ID" value="@Model.ID" />
-    <div>
+
+    <div class="mb-3">
         <label>Category Name</label>
         <input class="form-control" type="text" name="CategoryName" value="@Model.CategoryName" />
-        <span asp-validation-for="CategoryName"></span>
+        <span asp-validation-for="CategoryName" class="text-danger"></span>
     </div>
-    <br />
-    <button type="submit" class="btn btn-success">Save</button>
+
+    <div class="mb-3">
+        <label asp-for="ImageFile" class="form-label"></label>
+        <input asp-for="ImageFile" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+        <span asp-validation-for="ImageFile" class="text-danger"></span>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.ImagePath))
+    {
+        <div class="mb-3">
+            <img src="@Model.ImagePath" class="img-thumbnail" style="max-width:250px;" />
+        </div>
+
+        <a href="/ProductCategory/DeleteImage/@Model.ID" class="btn btn-danger">
+            Remove Image
+        </a>
+    }
+
+    <button type="submit" class = "btn btn-success">
+        Save
+    </button>
+
 </form>
 
-@section scripts{
-<script>
-    __setActivePage('/ProductCategory/Index');
-</script>
+@section scripts {
+    <script>
+        __setActivePage('/ProductCategory/Index');
+    </script>
 }

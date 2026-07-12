@@ -4,6 +4,7 @@ using DAL.Services.Interfaces;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.SqlServer;
+using Microsoft.Extensions.FileProviders;
 
 namespace WebApplication1
 {
@@ -19,8 +20,8 @@ namespace WebApplication1
             builder.Services.AddMvc().AddRazorRuntimeCompilation();
 
             string connectionString = builder.Configuration.GetConnectionString("DbConnection");
-            builder.Services.AddDbContext<AppDbContext>(options => options.UseLazyLoadingProxies()
-            .UseSqlServer(connectionString));
+            builder.Services.AddDbContext<AppDbContext>(options =>
+                options.UseSqlServer(connectionString));
 
             builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options =>
             {
@@ -36,18 +37,36 @@ namespace WebApplication1
 
             var app = builder.Build();
 
-            
-
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
             {
                 app.UseExceptionHandler("/Home/Error");
             }
+
+            app.UseStaticFiles();
+            app.UseStaticFiles(new StaticFileOptions
+            {
+                FileProvider = new PhysicalFileProvider(
+                Path.Combine(
+                Directory.GetParent(builder.Environment.ContentRootPath)!.FullName,
+                "SharedImages")),
+                RequestPath = "/images"
+            });
+            
+            app.UseStaticFiles();
+            app.UseStaticFiles(new StaticFileOptions
+            {
+                FileProvider = new PhysicalFileProvider(
+                    Path.Combine(
+                        Directory.GetParent(builder.Environment.ContentRootPath)!.FullName,
+                        "SharedImages")),
+                RequestPath = "/images"
+            });
+
             app.UseRouting();
 
             app.UseAuthentication();
             app.UseAuthorization();
-
 
             app.MapStaticAssets();
             app.MapControllerRoute(

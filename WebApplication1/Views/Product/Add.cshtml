@@ -5,13 +5,13 @@
         <div class="col-lg-8">
             <div class="card shadow-sm">
                 <div class="card-body">
-                    <form method="post" action="/Product/Add">
+                    <form method="post" action="/Product/Add" enctype="multipart/form-data">
                         
                         @Html.ValidationSummary(false, "", new { @class = "text-danger" })
 
                         <div class="row">
                             <div class="mb-3 col-xl-3">
-                                <label class="form-label">Product Name</label>
+                                <label class="form-label">Category</label>
                                 <select id="ProductCategoryId" name="ProductCategoryId" class="form-control">
                                     <option value="">Select a category</option>
                                     @foreach (var category in ViewBag.ProductCategories)
@@ -40,6 +40,12 @@
                                 <input value="@Model.Quantity" type="number" name="Quantity" class="form-control" />
                                 <span asp-validation-for="Quantity"></span>
                             </div>
+
+                            <div class="mb-3 col-xl-3">
+                                <label class="form-label">Price</label>
+                                <input value="@Model.Price" type="number" step="0.01" min="0" name="Price" class="form-control" />
+                                <span asp-validation-for="Price"></span>
+                            </div>
                         </div>
                         <br />
                         <div class="row">
@@ -55,6 +61,15 @@
                                 <span asp-validation-for="ExpirationDate"></span>
                             </div>
                         </div>
+                        <br />
+                        <div class="row">
+                            <div class="col-md-6 col-lg-4">
+                                <label class="form-label">Product Image</label>
+                                <input asp-for="ImageFile" type="file" class="form-control" accept="image/*" />
+                                <span asp-validation-for="ImageFile" class="text-danger"></span>
+                            </div>
+                        </div>
+
                         <br />
                         <div class="form-check">
                             <input asp-for="IsFeatured" class="form-check-input" />
