@@ -25,10 +25,6 @@
     },
 ];
 
-const state = {
-    revenue: revenue
-};
-
 function buildCards(data) {
     let html = '';
 
@@ -52,7 +48,7 @@ function buildCards(data) {
 
 async function fetchData() {
     try {
-        const response = await fetch('Home/GetData');
+        const response = await fetch('~/Home/GetData');
         if (!response.ok) throw new Error(`Status: ${response.status}`);
 
         const respnose = await response.json();
