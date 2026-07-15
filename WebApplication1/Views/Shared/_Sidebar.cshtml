@@ -1,11 +1,15 @@
-﻿@using DAL.Services.Interfaces
+﻿@using DAL.Entities
+@using DAL.Services.Interfaces
 @inject IUserService userService
+
 @{
     var cookieUser = User;
     int.TryParse(cookieUser.Claims.FirstOrDefault(c => c.Type == "UserId")?.Value, out int userId);
+
     var user = userService.GetById(userId);
-    var sidebars = user.Roles.FirstOrDefault().Sidebars;
+    var sidebars = user?.Roles?.FirstOrDefault()?.Sidebars ?? new List<Sidebar>();
 }
+
 <div id="layoutSidenav_nav">
     <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
         <div class="sb-sidenav-menu">

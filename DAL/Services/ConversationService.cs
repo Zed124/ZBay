@@ -14,7 +14,7 @@ namespace DAL.Services
             _context = context;
         }
 
-        public Conversation GetConversation(int currentUserId, int otherUserId)
+        private Conversation GetOrCreateConversation(int currentUserId, int otherUserId)
         {
             var conversation = _context.Conversations.FirstOrDefault(x =>
 
@@ -43,9 +43,9 @@ namespace DAL.Services
             return conversation;
         }
 
-        public void SendMessage(int senderId, int receiverId, string messageText)
+        public Conversation SendMessage(int senderId, int receiverId, string messageText)
         {
-            var conversation = GetConversation(senderId, receiverId);
+            var conversation = GetOrCreateConversation(senderId, receiverId);
 
             var message = new Message
             {
@@ -59,6 +59,8 @@ namespace DAL.Services
             _context.Messages.Add(message);
 
             _context.SaveChanges();
+
+            return conversation;
         }
 
         public List<ConversationListItemViewModel> GetUserConversations(int customerId)
@@ -127,10 +129,64 @@ namespace DAL.Services
 
                     SentDate = x.SentDate,
 
+                    IsRead = x.IsRead,
+
                     IsMine = x.SenderID == currentUserId
                 })
 
                 .ToList();
+        }
+
+        public ConversationViewModel? GetConversationMessages(int conversationId, int currentUserId)
+        {
+            var conversation = _context.Conversations
+                .Include(c => c.User1)
+                .Include(c => c.User2)
+                .Include(c => c.Messages)
+                .ThenInclude(m => m.Sender)
+
+                .FirstOrDefault(c =>
+                    c.ID == conversationId &&
+                    (c.User1ID == currentUserId || c.User2ID == currentUserId));
+
+            if (conversation == null)
+                return null;
+
+            var unreadMessages = conversation.Messages
+                .Where(m => m.SenderID != currentUserId && !m.IsRead)
+                .ToList();
+
+            if (unreadMessages.Any())
+            {
+                foreach (var message in unreadMessages)
+                {
+                    message.IsRead = true;
+                }
+
+                _context.SaveChanges();
+            }
+
+            var receiver = conversation.User1ID == currentUserId ? conversation.User2 : conversation.User1;
+
+            return new ConversationViewModel
+            {
+                ConversationID = conversation.ID,
+                ReceiverID = receiver.Id,
+                ReceiverName = receiver.FirstName + " " + receiver.LastName,
+                Messages = conversation.Messages
+                    .OrderBy(m => m.SentDate)
+                    .Select(m => new MessageViewModel
+                    {
+                        ID = m.ID,
+                        SenderID = m.SenderID,
+                        SenderName = m.Sender.FirstName + " " + m.Sender.LastName,
+                        MessageText = m.MessageText,
+                        SentDate = m.SentDate,
+                        IsRead = m.IsRead,
+                        IsMine = m.SenderID == currentUserId
+                    })
+                    .ToList()
+            };
         }
     }
 }

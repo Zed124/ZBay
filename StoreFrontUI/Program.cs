@@ -30,6 +30,7 @@ namespace WebApplication2
             builder.Services.AddScoped<ICartService, CartService>();
             builder.Services.AddScoped<IOrderService, OrderService>();
             builder.Services.AddScoped<IReportService, ReportService>();
+            builder.Services.AddScoped<IConversationService, ConversationService>();
 
             builder.Services.AddDbContext<AppDbContext>(options =>
             {

@@ -1,5 +1,67 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+@model StoreFrontUI.Models.NewConversationViewModel
+
 @{
+    ViewData["Title"] = "New Conversation";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8 col-lg-6">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="mb-0">New Conversation</h2>
+
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                Back to messages
+            </a>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+
+                <form asp-action="New" method="post">
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="ReceiverID" class="form-label">Customer</label>
+
+                        <select asp-for="ReceiverID" class="form-select">
+                            <option value="">Select a customer</option>
+
+                            @foreach (var customer in Model.Customers)
+                            {
+                                <option value="@customer.Id">
+                                    @customer.FirstName @customer.LastName
+                                </option>
+                            }
+                        </select>
+
+                        <span asp-validation-for="ReceiverID" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="MessageText" class="form-label"></label>
+
+                        <textarea asp-for="MessageText"
+                                  class="form-control"
+                                  rows="5"
+                                  placeholder="Write your first message..."></textarea>
+
+                        <span asp-validation-for="MessageText" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Start conversation
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
 }

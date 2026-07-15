@@ -12,5 +12,7 @@ public class MessageViewModel
 
     public DateTime SentDate { get; set; }
 
+    public bool IsRead { get; set; }
+
     public bool IsMine { get; set; }
 }

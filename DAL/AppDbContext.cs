@@ -90,6 +90,12 @@ namespace DAL
                 .HasOne(m => m.Conversation)
                 .WithMany(c => c.Messages)
                 .HasForeignKey(m => m.ConversationID);
+
+            modelBuilder.Entity<Conversation>()
+                .ToTable("Conversation");
+
+            modelBuilder.Entity<Message>()
+                .ToTable("Messages");
         }
 
         public DbSet<Sidebar> Sidebars { get; set; }

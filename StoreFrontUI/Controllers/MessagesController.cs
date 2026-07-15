@@ -1,10 +1,12 @@
 ﻿using DAL;
 using DAL.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using StoreFrontUI.Controllers;
 using StoreFrontUI.Models;
 namespace WebApplication2.Controllers;
 
+[Authorize]
 public class MessagesController : BaseController
 {
     private readonly IConversationService _conversationService;
@@ -30,10 +32,13 @@ public class MessagesController : BaseController
     {
         int customerId = GetCustomerId();
 
-        var messages =
-            _conversationService.GetMessages(id, customerId);
+        var conversation =
+            _conversationService.GetConversationMessages(id, customerId);
 
-        return View(messages);
+        if (conversation == null)
+            return NotFound();
+
+        return View(conversation);
     }
 
     [HttpPost]
@@ -41,12 +46,12 @@ public class MessagesController : BaseController
     {
         int customerId = GetCustomerId();
 
-        _conversationService.SendMessage(
-            customerId,
-            receiverId,
-            messageText);
+        var conversation = _conversationService.SendMessage(customerId, receiverId, messageText);
 
-        return RedirectToAction(nameof(Index));
+        return RedirectToAction(nameof(Conversation), new
+        {
+            id = conversation.ID
+        });
     }
 
     public IActionResult New()
@@ -56,11 +61,41 @@ public class MessagesController : BaseController
         var model = new NewConversationViewModel();
 
         model.Customers = _context.Customer
-            .Where(x => x.Id != customerId)
+            .Where(x => x.Id != customerId && x.IsActive)
             .OrderBy(x => x.FirstName)
             .ToList();
 
         return View(model);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult New(NewConversationViewModel model)
+    {
+        int customerId = GetCustomerId();
+
+        bool customerExists = _context.Customer
+            .Any(x => x.Id == model.ReceiverID && x.Id != customerId && x.IsActive);
+
+        if (!customerExists)
+            ModelState.AddModelError(nameof(model.ReceiverID), "Please select a valid customer.");
+
+        if (!ModelState.IsValid)
+        {
+            model.Customers = _context.Customer
+                .Where(x => x.Id != customerId && x.IsActive)
+                .OrderBy(x => x.FirstName)
+                .ToList();
+
+            return View(model);
+        }
+
+        var conversation = _conversationService.SendMessage(
+            customerId,
+            model.ReceiverID,
+            model.MessageText.Trim());
+
+        return RedirectToAction(nameof(Conversation), new { id = conversation.ID });
     }
 
 }

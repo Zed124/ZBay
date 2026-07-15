@@ -79,6 +79,14 @@ function renderProducts(products) {
 
                         </a>
 
+                        <button type="button"
+                                class="btn btn-outline-primary mt-2 add-to-cart-button"
+                                data-product-id="${product.id}">
+
+                            Add To Cart
+
+                        </button>
+
                     </div>
                 </div>
             </div>
@@ -117,3 +125,43 @@ function renderPagination(currentPage, totalPages) {
 
     container.innerHTML = html;
 }
+
+document.addEventListener("click", async (event) => {
+
+    const button = event.target.closest(".add-to-cart-button");
+
+    if (!button)
+        return;
+
+    const productId = button.dataset.productId;
+
+    const response = await fetch("/Cart/AddToCart", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+
+        body: `productId=${productId}`
+
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+
+        await loadMiniCart();
+        await loadCartBadge();
+
+        document.getElementById("miniCart").style.display = "block";
+
+        const toastElement = document.getElementById("cartToast");
+
+        const toast = new bootstrap.Toast(toastElement);
+
+        toast.show();
+
+    }
+
+});

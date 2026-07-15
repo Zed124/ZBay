@@ -5,9 +5,8 @@ namespace DAL.Services.Interfaces
 {
     public interface IConversationService
     {
-        Conversation GetConversation(int currentUserId, int otherUserId);
-        void SendMessage(int senderId, int receiverId, string messageText);
+        Conversation SendMessage(int senderId, int receiverId, string messageText);
         List<ConversationListItemViewModel> GetUserConversations(int customerId);
-        List<MessageViewModel> GetMessages(int conversationId, int currentUserId);
+        ConversationViewModel? GetConversationMessages(int conversationId, int currentUserId);
     }
 }
