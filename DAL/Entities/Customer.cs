@@ -30,4 +30,10 @@ public class Customer
     public ICollection<Cart> Carts { get; set; } = new List<Cart>();
 
     public virtual ICollection<Order> Orders { get; set; } = new List<Order>();
+
+    public virtual ICollection<Conversation> ConversationsAsUser1 { get; set; } = new List<Conversation>();
+
+    public virtual ICollection<Conversation> ConversationsAsUser2 { get; set; } = new List<Conversation>();
+
+    public virtual ICollection<Message> MessagesSent { get; set; } = new List<Message>();
 }

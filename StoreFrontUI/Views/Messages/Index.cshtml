@@ -1,0 +1,40 @@
+﻿@model IEnumerable<DAL.Models.ConversationListItemViewModel>
+
+@foreach (var conversation in Model)
+{
+    <div class="card mb-3">
+
+        <div class="card-body">
+
+            <h5>
+
+                @conversation.OtherUserName
+
+            </h5>
+
+            <p>
+
+                @conversation.LastMessage
+
+            </p>
+
+            <small>
+
+                @conversation.LastMessageDate
+
+            </small>
+
+            <br />
+
+            <a asp-action="Conversation"
+               asp-route-id="@conversation.ConversationID"
+               class="btn btn-primary btn-sm mt-2">
+
+                Open Conversation
+
+            </a>
+
+        </div>
+
+    </div>
+}

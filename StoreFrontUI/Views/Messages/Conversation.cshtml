@@ -1,0 +1,55 @@
+﻿@model IEnumerable<DAL.Models.MessageViewModel>
+
+<div class="container mt-4">
+
+    <h3 class="mb-4">
+        Conversation
+    </h3>
+
+    @foreach (var message in Model)
+    {
+        if (message.IsMine)
+        {
+            <div class="d-flex justify-content-end mb-3">
+
+                <div class="bg-primary text-white rounded p-3" style="max-width:60%;">
+                    @message.MessageText
+                    <br />
+
+                    <small>
+                        @message.SentDate.ToString("g")
+                    </small>
+
+                </div>
+
+            </div>
+        }
+        else
+        {
+            <div class="d-flex justify-content-start mb-3">
+
+                <div class="bg-light rounded p-3" style="max-width:60%;">
+
+                    <strong>
+                        @message.SenderName
+                    </strong>
+
+                    <br />
+
+                    @message.MessageText
+
+                    <br />
+
+                    <small>
+
+                        @message.SentDate.ToString("g")
+
+                    </small>
+
+                </div>
+
+            </div>
+        }
+    }
+
+</div>

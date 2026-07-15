@@ -7,26 +7,29 @@ namespace WebApplication1.Controllers
 {
     public class HomeController : BaseController
     {
+        private readonly IDashboardService _dashboardService;
+
+        public HomeController(IDashboardService dashboardService)
+        {
+            _dashboardService = dashboardService;
+        }
+
         public IActionResult Index()
         {
             return View();
         }
-        
+
+        [HttpGet]
         public IActionResult GetData()
         {
-            var cards = new List<CardModel>
-            {
-                new CardModel { Id = 1, Title = "Card 1", Text = "This is the text for Card 1.", Suffix = "Suffix 1" },
-                new CardModel { Id = 2, Title = "Card 2", Text = "This is the text for Card 2.", Suffix = "Suffix 2" },
-                new CardModel { Id = 3, Title = "Card 3", Text = "This is the text for Card 3.", Suffix = "Suffix 3" },
-                new CardModel { Id = 4, Title = "Card 4", Text = "This is the text for Card 4.", Suffix = "Suffix 4" }
-            };
-
             return Json(new
             {
-                data = cards
+                data = _dashboardService.GetDashboardMeters(),
+                ordersPerDay = _dashboardService.GetOrdersPerDay(),
+                revenuePerMonth = _dashboardService.GetRevenuePerMonth()
             });
         }
+
         public IActionResult AboutUs()
         {
             return View();
