@@ -1,9 +1,5 @@
 <Solution>
   <Project Path="DAL/DAL.csproj" Id="70472ce6-5697-4883-9280-816be4a2c785" />
-  <Project Path="StoreFrontUI/StoreFront.csproj">
-    <BuildDependency Project="DAL/DAL.csproj" />
-  </Project>
-  <Project Path="WebApplication1/StoreBackOffice.csproj">
-    <BuildDependency Project="DAL/DAL.csproj" />
-  </Project>
+  <Project Path="StoreBackOffice/StoreBackOffice.csproj" />
+  <Project Path="StoreFront/StoreFront.csproj" />
 </Solution>
