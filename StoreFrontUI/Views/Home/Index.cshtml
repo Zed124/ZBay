@@ -1,88 +1,58 @@
-﻿<div class="container mt-5">
+@{
+    ViewData["Title"] = "Discover great finds";
+}
 
-    <!-- Hero Section -->
-    <div class="p-5 mb-5 bg-light rounded-4 shadow-sm">
-
-        <div class="row align-items-center">
-
-            <!-- Left Side -->
-            <div class="col-md-6">
-
-                <h1 class="display-4 fw-bold mb-3">
-                    Find Amazing Deals Everyday
-                </h1>
-
-                <p class="lead text-muted mb-4">
-                    Browse thousands of products from multiple categories
-                    at the best prices.
-                </p>
-
-                <a class="btn btn-primary btn-lg px-4" asp-controller="Products" asp-action="Index">
-                    Shop Now
-                </a>
-
-            </div>
-
-            <!-- Right Side -->
-            <div class="col-md-6 text-center">
-
-                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30"
-                     class="img-fluid rounded-4 shadow"
-                     style="max-height:400px; object-fit:cover;" />
-            </div>
-
+<section class="hero-panel p-4 p-md-5 mb-5">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+            <div class="section-kicker text-white-50 mb-3">Everyday discovery</div>
+            <h1 class="display-5 fw-bold mb-3">Find something worth bringing home.</h1>
+            <p class="lead text-muted mb-4">Explore thoughtfully selected products across all your favourite categories—at prices that feel just right.</p>
+            <a class="btn btn-light btn-lg px-4" asp-controller="Products" asp-action="Index">Shop all products</a>
         </div>
-
-    </div>
-    <!-- Categories Section -->
-
-    <div class="container mb-5">
-
-        <h2 class="fw-bold mb-4">
-            Shop By Category
-        </h2>
-
-        <div class="row" id="categories-container">
-
+        <div class="col-lg-6 text-center">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85"
+                 class="hero-image img-fluid rounded-4 shadow"
+                 style="max-height:380px; object-fit:cover;"
+                 alt="A curated collection of products" />
         </div>
-
     </div>
-    <!-- Featured Products -->
-    <div class="container mb-5">
+</section>
 
-        <h2 class="fw-bold mb-4">
-            Featured Products
-        </h2>
+<section class="mb-5">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+        <div>
+            <div class="section-kicker mb-1">Browse with ease</div>
+            <h2 class="section-heading mb-0">Shop by category</h2>
+        </div>
+        <a class="btn btn-outline-secondary d-none d-sm-inline-flex" asp-controller="Categories" asp-action="Index">View all</a>
+    </div>
+    <div class="row" id="categories-container"></div>
+</section>
 
-        <div id="featured-products-container">
-
-            <!-- Skeleton Carousel -->
-            <div id="featuredCarousel"
-                 class="carousel slide">
-                <div class="carousel-inner">
-                    <div class="carousel-item active">
-                        <div class="row">
-                            @for (int i = 0; i < 3; i++)
-                            {
-                                <div class="col-md-4">
-                                    <div class="card border-0 shadow-sm">
-                                        <div class="placeholder-glow">
-                                            <div class="placeholder w-100" style="height:220px;"></div>
-                                        </div>
-                                        <div class="card-body">
-                                            <span class="placeholder col-8"></span>
-                                            <span class="placeholder col-6"></span>
-                                        </div>
-                                    </div>
+<section class="mb-4">
+    <div class="section-kicker mb-1">Popular right now</div>
+    <h2 class="section-heading mb-4">Featured products</h2>
+    <div id="featured-products-container">
+        <div id="featuredCarousel" class="carousel slide">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="row g-4">
+                        @for (int i = 0; i < 3; i++)
+                        {
+                            <div class="col-md-4">
+                                <div class="card border-0 h-100">
+                                    <div class="placeholder-glow"><div class="placeholder w-100" style="height:220px;"></div></div>
+                                    <div class="card-body"><span class="placeholder col-8"></span><span class="placeholder col-6"></span></div>
                                 </div>
-                            }
-                        </div>
+                            </div>
+                        }
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
+</section>
 
 @section scripts {
     <script src="~/js/home-carousel.js"></script>

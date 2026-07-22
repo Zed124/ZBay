@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - WebApplication2</title>
+    <title>@ViewData["Title"] - ZBay</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
@@ -11,12 +11,12 @@
 </head>
 <body>
     <header class="sticky-top">
-        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm">
-            <div class="container-fluid px-4">
+        <nav class="navbar navbar-expand-lg storefront-nav">
+            <div class="container px-4">
 
                 <!-- Logo -->
-                <a class="navbar-brand fw-bold fs-3 text-primary" asp-controller="Home" asp-action="Index">
-                    ZBay
+                <a class="navbar-brand fw-bold d-flex align-items-center" asp-controller="Home" asp-action="Index">
+                    <span class="brand-mark" aria-hidden="true">Z</span>ZBay
                 </a>
 
                 <!-- Mobile Button -->
@@ -32,9 +32,9 @@
                 <div class="collapse navbar-collapse" id="mainNavbar">
 
                     <!-- Search Bar -->
-                    <form asp-controller="Products" asp-action="Index" method="get" class="d-flex mx-auto w-50">
-                        <input name="search" class="form-control me-2 rounded-pill" type="search" placeholder="Search for anything..." />
-                        <button class="btn btn-primary rounded-pill px-4" type="submit">
+                    <form asp-controller="Products" asp-action="Index" method="get" class="nav-search d-flex mx-auto w-50" role="search">
+                        <input name="search" class="form-control" type="search" placeholder="Search products..." aria-label="Search products" />
+                        <button class="btn btn-primary px-4" type="submit">
                             Search
                         </button>
 
@@ -66,12 +66,11 @@
                             <!-- Cart -->
                             <li class="nav-item position-relative">
                                 <a href="#" id="cartButton" class="nav-link position-relative">
-                                    🛒 Cart
-                                    <span id="cartBadge"
-                                          class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none">
+                                    Cart
+                                    <span id="cartBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none">
                                     </span>
-
                                 </a>
+                                <partial name="_MiniCart" />
                             </li>
 
                             <!-- User Dropdown -->
@@ -145,14 +144,15 @@
         </nav>
     </header>
     <div class="container">
-        <main role="main" class="pb-3">
+        <main role="main" class="storefront-main">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - ZBay - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <footer class="storefront-footer py-4">
+        <div class="container d-flex flex-column flex-sm-row justify-content-between gap-2">
+            <span>&copy; 2026 ZBay. Shopping made simple.</span>
+            <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>
     </footer>
 
@@ -172,7 +172,6 @@
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     <script src="~/js/minicart.js"></script>
-    <partial name="_MiniCart" />
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

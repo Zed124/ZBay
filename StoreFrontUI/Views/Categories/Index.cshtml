@@ -4,7 +4,8 @@
     ViewData["Title"] = "Categories";
 }
 
-<h2 class="mb-4">Shop by Category</h2>
+<div class="section-kicker mb-1">Browse the collection</div>
+<h1 class="page-heading">Shop by category</h1>
 
 <div class="row">
 
@@ -12,7 +13,7 @@
     {
         <div class="col-lg-4 col-md-6 mb-4">
             <a asp-controller="Products" asp-action="Index" asp-route-categoryId="@category.ID" class="text-decoration-none text-dark">
-                <div class="card shadow-sm h-100 category-card">
+                <div class="card h-100 category-card">
 
                     @if (!string.IsNullOrEmpty(category.ImagePath))
                     {
