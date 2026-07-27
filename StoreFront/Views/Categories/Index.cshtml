@@ -14,17 +14,18 @@
         <div class="col-lg-4 col-md-6 mb-4">
             <a asp-controller="Products" asp-action="Index" asp-route-categoryId="@category.ID" class="text-decoration-none text-dark">
                 <div class="card h-100 category-card">
-
-                    @if (!string.IsNullOrEmpty(category.ImagePath))
-                    {
-                        <img src="@category.ImagePath" class="card-img-top" style="height:250px;" alt="@category.CategoryName" />
-                    }
-                    else
-                    {
-                        <img src="/images/category-placeholder.png" class="card-img-top" style="height:250px; object-fit:cover;" alt="No Image" />
-                    }
+                    <div class="product-card__media">
+                        @if (!string.IsNullOrEmpty(category.ImagePath))
+                        {
+                            <img src="@category.ImagePath" class="product-card__image" alt="@category.CategoryName" />
+                        }
+                        else
+                        {
+                            <img src="/images/category-placeholder.png" class="product-card__image" alt="No Image" />
+                        }
+                    </div>
                     <div class="card-body text-center">
-                        <h5 class="card-title mb-0">
+                        <h5 class="card-title fw-bold mb-0">
                             @category.CategoryName
                         </h5>
                     </div>

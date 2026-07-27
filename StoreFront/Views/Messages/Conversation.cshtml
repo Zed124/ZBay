@@ -2,9 +2,8 @@
 
 <div class="container mt-4">
 
-    <h3 class="mb-4">
-        @Model.ReceiverName
-    </h3>
+    <div class="section-kicker mb-1">Conversation</div>
+    <h1 class="page-heading">@Model.ReceiverName</h1>
 
     @foreach (var message in Model.Messages)
     {
@@ -12,16 +11,15 @@
         {
             <div class="d-flex justify-content-end mb-3">
 
-                <div class="bg-primary text-white rounded p-3" style="max-width:60%;">
+                <div class="message-bubble is-mine bg-primary text-white p-3" style="max-width:60%;">
                     @message.MessageText
-                    <br />
 
-                    <small class="d-flex justify-content-end align-items-center gap-1">
+                    <small class="d-flex justify-content-end align-items-center gap-1 mt-1 text-white-50">
                         @message.SentDate.ToString("g")
 
                         @if (message.IsRead)
                         {
-                            <span class="text-info" title="Seen">✓✓</span>
+                            <span title="Seen">✓✓</span>
                         }
                         else
                         {
@@ -37,22 +35,16 @@
         {
             <div class="d-flex justify-content-start mb-3">
 
-                <div class="bg-light rounded p-3" style="max-width:60%;">
+                <div class="message-bubble is-theirs bg-light p-3" style="max-width:60%;">
 
                     <strong>
                         @message.SenderName
                     </strong>
 
-                    <br />
+                    <div>@message.MessageText</div>
 
-                    @message.MessageText
-
-                    <br />
-
-                    <small>
-
+                    <small class="text-muted d-block mt-1">
                         @message.SentDate.ToString("g")
-
                     </small>
 
                 </div>
@@ -60,7 +52,7 @@
             </div>
         }
     }
-    <form asp-action="Send" method="post">
+    <form asp-action="Send" method="post" class="mt-4 pt-3 border-top">
 
         <input type="hidden"
                name="receiverId"
@@ -71,7 +63,7 @@
                   rows="3"
                   placeholder="Type your message..."></textarea>
 
-        <button class="btn btn-primary mt-2">
+        <button class="btn btn-primary mt-3">
 
             Send
 

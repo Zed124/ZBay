@@ -1,4 +1,5 @@
 ﻿@model DAL.Entities.Product
+@using System.Text.Json
 
 <div class="container mt-5">
     <a asp-controller="Products" asp-action="Index" class="btn btn-outline-secondary mb-4">
@@ -40,16 +41,10 @@
                 <strong>Quantity:</strong>
                 @Model.Quantity
             </p>
-            <button id="addToCartButton" class="btn btn-primary btn-lg px-4" data-product-id="@Model.ID">
-                Add To Cart
-            </button>
+            <div data-react-root="AddToCartButton" data-props="@JsonSerializer.Serialize(new { productId = Model.ID })"></div>
         </div>
     </div>
     </div>
     </div>
 </div>
 
-@section scripts
-{
-    <script src="~/js/product-details.js"></script>
-}

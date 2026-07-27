@@ -1,0 +1,38 @@
+@inject IWebHostEnvironment Env
+@using WebApplication2.Infrastructure
+@{
+    const string entryKey = "src/main.jsx";
+    const string devServerHost = "localhost";
+    const int devServerPort = 5173;
+    const string devServerUrl = "http://localhost:5173";
+
+    bool useDevServer = Env.IsDevelopment() && await ViteDevServerStatus.IsRunningAsync(devServerHost, devServerPort);
+}
+@if (useDevServer)
+{
+    @* @vitejs/plugin-react's Fast Refresh runtime needs this preamble before the entry
+       script whenever the page isn't served by Vite's own index.html (our case). *@
+    <script type="module">
+        import RefreshRuntime from "@devServerUrl/react-dist/@@react-refresh"
+        RefreshRuntime.injectIntoGlobalHook(window)
+        window.$RefreshReg$ = () => {}
+        window.$RefreshSig$ = () => (type) => type
+        window.__vite_plugin_react_preamble_installed__ = true
+    </script>
+    <script type="module" src="@devServerUrl/react-dist/@@vite/client"></script>
+    <script type="module" src="@devServerUrl/react-dist/@entryKey"></script>
+}
+else
+{
+    var entry = ViteManifest.GetEntry(Env, entryKey);
+
+    if (entry != null)
+    {
+        foreach (var css in entry.Css ?? new List<string>())
+        {
+            <link rel="stylesheet" href="~/react-dist/@css" asp-append-version="true" />
+        }
+
+        <script type="module" src="~/react-dist/@entry.File" asp-append-version="true"></script>
+    }
+}

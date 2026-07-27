@@ -1,0 +1,35 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "storefront-vite",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "StoreFront/ClientApp", "run", "dev"],
+      "port": 5173
+    },
+    {
+      "name": "storefront-dotnet",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "StoreFront", "--launch-profile", "http"],
+      "port": 5236
+    },
+    {
+      "name": "storebackoffice-vite",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "StoreBackOffice/ClientApp", "run", "dev"],
+      "port": 5174
+    },
+    {
+      "name": "storebackoffice-dotnet",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "StoreBackOffice", "--launch-profile", "http"],
+      "port": 5286
+    },
+    {
+      "name": "portfolio-vite",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "../portfolio", "run", "dev"],
+      "port": 5175
+    }
+  ]
+}

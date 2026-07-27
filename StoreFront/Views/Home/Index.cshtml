@@ -27,34 +27,11 @@
         </div>
         <a class="btn btn-outline-secondary d-none d-sm-inline-flex" asp-controller="Categories" asp-action="Index">View all</a>
     </div>
-    <div class="row" id="categories-container"></div>
+    <div class="row" id="categories-container" data-react-root="CategoryShowcase"></div>
 </section>
 
 <section class="mb-4">
     <div class="section-kicker mb-1">Popular right now</div>
     <h2 class="section-heading mb-4">Featured products</h2>
-    <div id="featured-products-container">
-        <div id="featuredCarousel" class="carousel slide">
-            <div class="carousel-inner">
-                <div class="carousel-item active">
-                    <div class="row g-4">
-                        @for (int i = 0; i < 3; i++)
-                        {
-                            <div class="col-md-4">
-                                <div class="card border-0 h-100">
-                                    <div class="placeholder-glow"><div class="placeholder w-100" style="height:220px;"></div></div>
-                                    <div class="card-body"><span class="placeholder col-8"></span><span class="placeholder col-6"></span></div>
-                                </div>
-                            </div>
-                        }
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    <div id="featured-products-container" data-react-root="FeaturedProducts"></div>
 </section>
-
-@section scripts {
-    <script src="~/js/home-carousel.js"></script>
-    <script src="~/js/home-categories.js"></script>
-}

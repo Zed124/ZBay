@@ -8,14 +8,17 @@
     <div class="col-md-8 col-lg-6">
 
         <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2 class="mb-0">New Conversation</h2>
+            <div>
+                <div class="section-kicker mb-1">Say hello</div>
+                <h1 class="page-heading mb-0">New Conversation</h1>
+            </div>
 
             <a asp-action="Index" class="btn btn-outline-secondary">
                 Back to messages
             </a>
         </div>
 
-        <div class="card shadow-sm">
+        <div class="card border-0 shadow-sm">
             <div class="card-body p-4">
 
                 <form asp-action="New" method="post">
