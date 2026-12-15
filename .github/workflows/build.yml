@@ -30,3 +30,21 @@ jobs:
 
       - name: Run unit tests
         run: dotnet test StoreBackOffice.slnx --no-build --no-restore --configuration Release
+
+      - name: Publish StoreBackOffice
+        run: dotnet publish StoreBackOffice/StoreBackOffice.csproj -c Release --no-build --no-restore -o ./publish/StoreBackOffice
+
+      - name: Publish StoreFront
+        run: dotnet publish StoreFront/StoreFront.csproj -c Release --no-build --no-restore -o ./publish/StoreFront
+
+      - name: Upload StoreBackOffice artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: StoreBackOffice
+          path: ./publish/StoreBackOffice/
+
+      - name: Upload StoreFront artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: StoreFront
+          path: ./publish/StoreFront/
