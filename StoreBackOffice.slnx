@@ -2,4 +2,5 @@
   <Project Path="DAL/DAL.csproj" Id="70472ce6-5697-4883-9280-816be4a2c785" />
   <Project Path="StoreBackOffice/StoreBackOffice.csproj" />
   <Project Path="StoreFront/StoreFront.csproj" />
+  <Project Path="ZBay.Tests/ZBay.Tests.csproj" Id="a8c8e5f1-a938-406d-8959-7a2f8e010184" />
 </Solution>
