@@ -1,17 +1,23 @@
 
-name: ZBay CI
+name: ZBay CI/CD
 
 on:
   push:
-    branches: [ "master" ]
+    branches: ["master"]
 
   pull_request:
-    branches: [ "master" ]
+    branches: ["master"]
+
+  workflow_dispatch:
 
 jobs:
   build:
-    name: Build ZBay
+    name: Build, Test and Publish ZBay
     runs-on: windows-latest
+
+    permissions:
+      contents: read
+      id-token: write
 
     steps:
       - name: Checkout code
@@ -48,3 +54,20 @@ jobs:
         with:
           name: StoreFront
           path: ./publish/StoreFront/
+
+      # Deploy only on pushes to master, not pull requests
+      - name: Login to Azure
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        uses: azure/login@v2
+        with:
+          client-id: "8be0cf65-8406-4fde-984d-1675a811c6e3"
+          tenant-id: "3d9f00bb-74fe-4403-8a77-9f2640953fc8"
+          subscription-id: "38484eb9-498d-468f-a492-2129f83c3482"
+
+      - name: Deploy StoreBackOffice to Azure
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: 'zbay-backoffice'
+          slot-name: 'Production'
+          package: ./publish/StoreBackOffice
